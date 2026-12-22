@@ -1,0 +1,92 @@
+[
+  {
+    "name": "waterfront",
+    "label": "Waterfront",
+    "ms": {
+      "full": 1087.4770247,
+      "region": 350.60991894999995,
+      "deadline": 328.89771235
+    },
+    "n": 4,
+    "equal": true,
+    "full_speedup": 3.306429275320558,
+    "regional_speedup": 1.0660150733334828,
+    "median_paired": 3.179339328442377,
+    "wins": 4
+  },
+  {
+    "name": "scan",
+    "label": "North to south",
+    "ms": {
+      "full": 1173.3471395000001,
+      "region": 508.6606086,
+      "deadline": 474.22059260000003
+    },
+    "n": 4,
+    "equal": true,
+    "full_speedup": 2.474264419996847,
+    "regional_speedup": 1.0726244632506918,
+    "median_paired": 2.4686388720696746,
+    "wins": 4
+  },
+  {
+    "name": "reveal",
+    "label": "Late cut",
+    "ms": {
+      "full": 1072.74263565,
+      "region": 397.52212725000004,
+      "deadline": 380.69911815
+    },
+    "n": 4,
+    "equal": true,
+    "full_speedup": 2.8178227490070693,
+    "regional_speedup": 1.0441897769076827,
+    "median_paired": 2.9619652763256505,
+    "wins": 4
+  },
+  {
+    "name": "cuts",
+    "label": "Four districts",
+    "ms": {
+      "full": 1010.33334605,
+      "region": 469.30715145,
+      "deadline": 435.02475125
+    },
+    "n": 4,
+    "equal": true,
+    "full_speedup": 2.322473245825458,
+    "regional_speedup": 1.0788056314071623,
+    "median_paired": 2.3691987614708445,
+    "wins": 4
+  },
+  {
+    "name": "quarter",
+    "label": "Quarter city",
+    "ms": {
+      "full": 1214.7369915,
+      "region": 916.9084154,
+      "deadline": 894.3442536499999
+    },
+    "n": 4,
+    "equal": true,
+    "full_speedup": 1.3582431894009632,
+    "regional_speedup": 1.0252298392458061,
+    "median_paired": 1.3634331400789748,
+    "wins": 4
+  },
+  {
+    "name": "city",
+    "label": "Whole city",
+    "ms": {
+      "full": 1731.154055,
+      "region": 1786.2908975,
+      "deadline": 1819.9975595
+    },
+    "n": 4,
+    "equal": true,
+    "full_speedup": 0.9511848221794277,
+    "regional_speedup": 0.9814798312096308,
+    "median_paired": 0.9708573247768999,
+    "wins": 0
+  }
+]

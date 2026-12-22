@@ -1,0 +1,19 @@
+PASS independent 1, PPT 220.18 FPS, indexed 267.32 FPS, 0.82×, 4 late frames, 1/1 damaged districts, 33,324,840 changed pixel samples on return
+PASS independent 4, PPT 392.94 FPS, indexed 407.48 FPS, 0.96×, 0 late frames, 4/4 damaged districts, 33,324,840 changed pixel samples on return
+PASS independent 16, PPT 402.83 FPS, indexed 402.76 FPS, 1.00×, 0 late frames, 16/16 damaged districts, 33,324,840 changed pixel samples on return
+PASS independent 64, PPT 383.01 FPS, indexed 369.26 FPS, 1.04×, 0 late frames, 64/64 damaged districts, 33,324,840 changed pixel samples on return
+PASS independent 256, PPT 398.98 FPS, indexed 367.65 FPS, 1.09×, 0 late frames, 256/256 damaged districts, 33,324,840 changed pixel samples on return
+PASS independent 1024, PPT 134.47 FPS, indexed 145.92 FPS, 0.92×, 5 late frames, 1024/1024 damaged districts, 33,324,840 changed pixel samples on return, 1800 decoded frames
+PASS weak 1, PPT 269.33 FPS, indexed 374.07 FPS, 0.72×, 0 late frames, 1/1 damaged districts, 33,324,840 changed pixel samples on return
+PASS weak 4, PPT 394.59 FPS, indexed 406.78 FPS, 0.97×, 0 late frames, 4/4 damaged districts, 33,317,280 changed pixel samples on return
+PASS weak 16, PPT 405.31 FPS, indexed 373.45 FPS, 1.09×, 0 late frames, 16/16 damaged districts, 33,311,880 changed pixel samples on return
+PASS weak 64, PPT 367.47 FPS, indexed 367.42 FPS, 1.00×, 0 late frames, 64/64 damaged districts, 33,311,880 changed pixel samples on return
+PASS weak 256, PPT 249.06 FPS, indexed 248.06 FPS, 1.00×, 0 late frames, 256/256 damaged districts, 33,311,880 changed pixel samples on return
+PASS weak 1024, PPT 130.02 FPS, indexed 162.34 FPS, 0.80×, 13 late frames, 1024/1024 damaged districts, 33,311,880 changed pixel samples on return, 1800 decoded frames
+PASS strong 1, PPT 134.51 FPS, indexed 170.33 FPS, 0.79×, 6 late frames, 1/1 damaged districts, 33,324,840 changed pixel samples on return
+PASS strong 4, PPT 375.71 FPS, indexed 370.13 FPS, 1.02×, 0 late frames, 4/4 damaged districts, 33,443,280 changed pixel samples on return
+PASS strong 16, PPT 375.55 FPS, indexed 387.02 FPS, 0.97×, 0 late frames, 16/16 damaged districts, 33,443,280 changed pixel samples on return
+PASS strong 64, PPT 374.56 FPS, indexed 366.48 FPS, 1.02×, 0 late frames, 64/64 damaged districts, 33,443,280 changed pixel samples on return
+PASS strong 256, PPT 373.69 FPS, indexed 360.30 FPS, 1.04×, 0 late frames, 256/256 damaged districts, 33,443,280 changed pixel samples on return
+PASS strong 1024, PPT 98.54 FPS, indexed 89.81 FPS, 1.10×, 31 late frames, 1024/1024 damaged districts, 33,443,280 changed pixel samples on return, 1800 decoded frames
+PASS 180 randomized replays, 18 interleaved pairs and two isolation controls

@@ -1,0 +1,11 @@
+# Continuous dispatch sensitivity check
+
+This analysis is motivated by the large paired ranges in the first wave study. The primary comparison is preserved unchanged. This check tests whether the timing order survives warm, immediately consecutive runs. It changes host allocation and dispatch cadence only. It cannot diagnose the cause of timing variability.
+
+Run the same 1,024 districts, 64 rows, 640 observations and 10,240 ticks, using the six wave study cases in order 1, 2, 4, 5, 0, 3. Seed 17 uses the fixed root. Seed 7919 cuts on exposure 481 and returns on 561. Each route tests no coupling, west-wall motors only, and all-wall motors. One GPU lock per case, no clock changes, no external load generator.
+
+Use the unmodified CUDA kernels and timer from wave.cu. Move preallocated host output vectors into each run before the timer begins. Retain all forty measured outputs in RAM until the last measurement to prevent host allocation and checking gaps between runs. The memory overhead is part of the validation harness. The previous study also excluded host output vector allocation. The wall timer continues to cover all CUDA buffer requests, initial state, scheduling, simulation, rendering, synchronization and synchronous readback. Hold every other timing boundary fixed. No online batch sees future roots.
+
+For each case warm the full workload by alternating F and W in complete pairs until their summed pipeline times reach 1,500 ms or more. Reuse two separate host output buffers only for these warmup runs. Then execute 20 pairs without inserting a reference solve, logging, or comparisons between them. Alternate F then W on even-indexed pairs and W then F on odd-indexed pairs (zero-based). Report every trial, median F and W duration, median paired F/W, minimum, maximum, empirical wins and order splits. Check the median cut and return, maximum latency and frames above 33⅓ ms. Compare every state and pixel to a separate fresh full forward solve after all timed runs of that case. Any discrepancy invalidates the scientific comparison.
+
+Hypothesis: tighter run-to-run ranges under sustained dispatch, a benefit for the fixed independent case, and a reveal cost for all cases with cuts. The sign of end-to-end gains for coupled cases remains open. No filtering, post hoc retries or data-dependent stopping.

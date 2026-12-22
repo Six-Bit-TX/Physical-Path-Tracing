@@ -1,0 +1,6 @@
+PASS synthetic GPU vs sparse equality, brute coverage, extremes and overflow replay
+PASS city diameter 4, 1200 ticks, 112428921 voxels, 285 released, 372588 total candidates, 900572780 GPU bytes; sparse 1848162 visits 0.0050 ms/tick, full 134914705200 visits 0.6349 ms/tick
+PASS synthetic GPU vs sparse equality, brute coverage, extremes and overflow replay
+PASS city diameter 2, 1200 ticks, 112428921 voxels, 83 released, 137117 total candidates, 900572780 GPU bytes; sparse 639735 visits 0.0036 ms/tick, full 134914705200 visits 0.6281 ms/tick
+PASS synthetic GPU vs sparse equality, brute coverage, extremes and overflow replay
+PASS city diameter 8, 1200 ticks, 112428921 voxels, 933 released, 880064 total candidates, 900572780 GPU bytes; sparse 4880286 visits 0.0104 ms/tick, full 134914705200 visits 0.6462 ms/tick

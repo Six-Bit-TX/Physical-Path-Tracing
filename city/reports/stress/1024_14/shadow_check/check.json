@@ -1,0 +1,15 @@
+{
+  "diameter": 1024,
+  "speed_mps": 14,
+  "frames": 360,
+  "test": "Any channel differs by at least 8 RGB8 levels from intact with the same ball and shadow",
+  "min_px": 3288,
+  "max_px": 6762,
+  "average_px": 5044.3125,
+  "original_sse_matched": true,
+  "original_final_state_matched": true,
+  "first_last_ppt_images_matched": true,
+  "ptx_sha256": "afb59cfc70308bc274967d86ea503e42ac726641568e95871a1c700f5b3e7565",
+  "binary_sha256": "9a05af5070f206e9580ce79862674f5499daabf34c6a8b267303ee21043e38ba",
+  "csv_sha256": "d569ba69e7521149906c272cd733dd0020eb091104eaf72d0c61826a651e1874"
+}

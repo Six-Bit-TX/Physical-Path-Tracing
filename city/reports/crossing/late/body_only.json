@@ -1,0 +1,43 @@
+[
+  {
+    "with_c": true,
+    "trace": [
+      {
+        "event": "query",
+        "at": 19.866666666666667,
+        "root": "body"
+      },
+      {
+        "event": "BC",
+        "at": 16.0,
+        "resolved_at": 19.866666666666667,
+        "outgoing_vy": 3.0
+      }
+    ],
+    "forward_trace": [
+      {
+        "event": "BC",
+        "at": 16.0,
+        "resolved_at": 16.0,
+        "outgoing_vy": 3.0
+      }
+    ],
+    "b_ticks": 0,
+    "c_ticks": 0,
+    "render_samples": 0
+  },
+  {
+    "with_c": false,
+    "trace": [
+      {
+        "event": "query",
+        "at": 19.866666666666667,
+        "root": "body"
+      }
+    ],
+    "forward_trace": [],
+    "b_ticks": 0,
+    "c_ticks": 0,
+    "render_samples": 0
+  }
+]

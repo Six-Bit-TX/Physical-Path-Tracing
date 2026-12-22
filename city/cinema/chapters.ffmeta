@@ -1,0 +1,33 @@
+;FFMETADATA1
+title=Physical Path Tracing | MatrixCity | 2,048 Giants
+comment=Each sphere measures 1,024 m across. Rotated waterfront districts share one 60-second simulation, presented at one-third speed.
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=20000
+title=All 2,048 spheres
+[CHAPTER]
+TIMEBASE=1/1000
+START=20000
+END=65000
+title=Waterfront approach
+[CHAPTER]
+TIMEBASE=1/1000
+START=65000
+END=92000
+title=Tower impacts
+[CHAPTER]
+TIMEBASE=1/1000
+START=92000
+END=142000
+title=Debris trail
+[CHAPTER]
+TIMEBASE=1/1000
+START=142000
+END=163000
+title=Second close pass
+[CHAPTER]
+TIMEBASE=1/1000
+START=163000
+END=180000
+title=Ascent

@@ -1,0 +1,3 @@
+2560 frames x 9873600 rays per frame. Compared each depth, layer and RGB word.
+Indexed vs sweep mismatches 0
+Coarse indexed vs coarse sweep mismatches 0

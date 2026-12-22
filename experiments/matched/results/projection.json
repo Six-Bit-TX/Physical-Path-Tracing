@@ -1,0 +1,9 @@
+{
+  "full_ms": 258000.0,
+  "packing_ms": 253900.0,
+  "projection_ms": 4100.0,
+  "source_sites": 1440672488,
+  "candidates": 18025124,
+  "fixed_hits": 6697850,
+  "host_peak_kib": 56538408
+}

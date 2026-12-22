@@ -1,0 +1,3 @@
+district_max 38404 reference_hash_table_bytes 1073741824 packed_hash_table_bytes 536870912
+packed frames 2560 rays 25276416000 key_mismatch 0 rgb_mismatch 0 fingerprints 2048 fingerprint_mismatch 0 sites 18025124 release_mismatch 0 ball_samples 5242880 ball_mismatch 0
+packed_reuse frames 2560 rays 25276416000 key_mismatch 0 rgb_mismatch 0 fingerprints 2048 fingerprint_mismatch 0 sites 18025124 release_mismatch 0 ball_samples 5242880 ball_mismatch 0

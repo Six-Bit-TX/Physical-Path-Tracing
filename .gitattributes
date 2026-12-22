@@ -1,0 +1,11 @@
+# Raw CSV stream hashes depend on the original line endings.
+*.csv -text
+*.rgb binary
+*.trials -text
+*.gz -text
+*.sha256 -text
+*.jpg binary
+*.png binary
+*.pdf binary
+*.ttf binary
+*.sh text eol=lf

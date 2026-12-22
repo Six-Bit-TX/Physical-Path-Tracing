@@ -1,0 +1,111 @@
+{
+  "samples": 516,
+  "width": 1280,
+  "height": 720,
+  "hz": 120,
+  "rgb_threshold_db": 25.0,
+  "total": {
+    "regional": {
+      "samples": 516,
+      "pixels": 475545600,
+      "changed_px": 0,
+      "rgb_sse": 0,
+      "max_abs": 0,
+      "psnr_db": "inf",
+      "min_psnr_db": "inf",
+      "pass_rgb": true
+    },
+    "event": {
+      "samples": 516,
+      "pixels": 475545600,
+      "changed_px": 0,
+      "rgb_sse": 0,
+      "max_abs": 0,
+      "psnr_db": "inf",
+      "min_psnr_db": "inf",
+      "pass_rgb": true
+    },
+    "control": {
+      "samples": 516,
+      "pixels": 475545600,
+      "changed_px": 70884954,
+      "rgb_sse": 512735097057,
+      "max_abs": 255,
+      "psnr_db": 22.575007370910953,
+      "min_psnr_db": 16.540523795929655,
+      "pass_rgb": false
+    }
+  },
+  "views": {
+    "follow": {
+      "regional": {
+        "samples": 258,
+        "pixels": 237772800,
+        "changed_px": 0,
+        "rgb_sse": 0,
+        "max_abs": 0,
+        "psnr_db": "inf",
+        "min_psnr_db": "inf",
+        "pass_rgb": true
+      },
+      "event": {
+        "samples": 258,
+        "pixels": 237772800,
+        "changed_px": 0,
+        "rgb_sse": 0,
+        "max_abs": 0,
+        "psnr_db": "inf",
+        "min_psnr_db": "inf",
+        "pass_rgb": true
+      },
+      "control": {
+        "samples": 258,
+        "pixels": 237772800,
+        "changed_px": 40548678,
+        "rgb_sse": 300708386294,
+        "max_abs": 255,
+        "psnr_db": 21.88218247555958,
+        "min_psnr_db": 16.540523795929655,
+        "pass_rgb": false
+      }
+    },
+    "junction": {
+      "regional": {
+        "samples": 258,
+        "pixels": 237772800,
+        "changed_px": 0,
+        "rgb_sse": 0,
+        "max_abs": 0,
+        "psnr_db": "inf",
+        "min_psnr_db": "inf",
+        "pass_rgb": true
+      },
+      "event": {
+        "samples": 258,
+        "pixels": 237772800,
+        "changed_px": 0,
+        "rgb_sse": 0,
+        "max_abs": 0,
+        "psnr_db": "inf",
+        "min_psnr_db": "inf",
+        "pass_rgb": true
+      },
+      "control": {
+        "samples": 258,
+        "pixels": 237772800,
+        "changed_px": 30336276,
+        "rgb_sse": 212026710763,
+        "max_abs": 251,
+        "psnr_db": 23.399732115773567,
+        "min_psnr_db": 16.860557556740517,
+        "pass_rgb": false
+      }
+    }
+  },
+  "passed": true,
+  "preview_ticks": {
+    "follow": 4360,
+    "junction": 4400
+  },
+  "interpretation": "Each event and regional sample must exceed 25 dB against the full run. inf means exact RGB8. Pooled PSNR uses summed squared channel errors. The suppressed impulse control is excluded from the gate."
+}

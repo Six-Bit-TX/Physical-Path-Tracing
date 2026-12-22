@@ -1,0 +1,26 @@
+independent     1, PPT  220.2 vs indexed  267.3 FPS, ratio  0.82, RGB inf dB, max |y-y1024| 0.000000 m
+independent     4, PPT  392.9 vs indexed  407.5 FPS, ratio  0.96, RGB inf dB, max |y-y1024| 0.000000 m
+independent    16, PPT  402.8 vs indexed  402.8 FPS, ratio  1.00, RGB inf dB, max |y-y1024| 0.000000 m
+independent    64, PPT  383.0 vs indexed  369.3 FPS, ratio  1.04, RGB inf dB, max |y-y1024| 0.000000 m
+independent   256, PPT  399.0 vs indexed  367.6 FPS, ratio  1.09, RGB inf dB, max |y-y1024| 0.000000 m
+independent  1024, PPT  134.5 vs indexed  145.9 FPS, ratio  0.92, RGB inf dB, max |y-y1024| 0.000000 m
+weak            1, PPT  269.3 vs indexed  374.1 FPS, ratio  0.72, RGB inf dB, max |y-y1024| 1.873837 m
+weak            4, PPT  394.6 vs indexed  406.8 FPS, ratio  0.97, RGB inf dB, max |y-y1024| 0.004322 m
+weak           16, PPT  405.3 vs indexed  373.5 FPS, ratio  1.09, RGB inf dB, max |y-y1024| 0.000000 m
+weak           64, PPT  367.5 vs indexed  367.4 FPS, ratio  1.00, RGB inf dB, max |y-y1024| 0.000000 m
+weak          256, PPT  249.1 vs indexed  248.1 FPS, ratio  1.00, RGB inf dB, max |y-y1024| 0.000000 m
+weak         1024, PPT  130.0 vs indexed  162.3 FPS, ratio  0.80, RGB inf dB, max |y-y1024| 0.000000 m
+strong          1, PPT  134.5 vs indexed  170.3 FPS, ratio  0.79, RGB inf dB, max |y-y1024| 57.743294 m
+strong          4, PPT  375.7 vs indexed  370.1 FPS, ratio  1.02, RGB inf dB, max |y-y1024| 0.007328 m
+strong         16, PPT  375.5 vs indexed  387.0 FPS, ratio  0.97, RGB inf dB, max |y-y1024| 0.000000 m
+strong         64, PPT  374.6 vs indexed  366.5 FPS, ratio  1.02, RGB inf dB, max |y-y1024| 0.000000 m
+strong        256, PPT  373.7 vs indexed  360.3 FPS, ratio  1.04, RGB inf dB, max |y-y1024| 0.000000 m
+strong       1024, PPT   98.5 vs indexed   89.8 FPS, ratio  1.10, RGB inf dB, max |y-y1024| 0.000000 m
+ppt_fps 98.53642980261054 405.3074820223847
+ppt_late 0 31 59
+speedup 0.7200003543351178 1.097120537836407
+min_rgb_dB inf inf
+min_damage_dB inf inf
+min_visible_px 62564 67173
+exact_rgb True True 18
+exact_bare True True 18

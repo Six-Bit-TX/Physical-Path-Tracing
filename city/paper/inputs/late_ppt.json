@@ -1,0 +1,26 @@
+{
+  "solver": "ppt",
+  "delay_s": 6.0,
+  "trace": [
+    {
+      "event": "query",
+      "at": 18.033333333333335,
+      "root": "aperture"
+    },
+    {
+      "event": "BC",
+      "at": 16.0,
+      "resolved_at": 18.033333333333335,
+      "outgoing_vy": 3.0
+    }
+  ],
+  "b_ticks": 0,
+  "c_ticks": 0,
+  "b_render_samples": 160,
+  "backtraces": 1,
+  "contact_tests_sparse": 77,
+  "broken": 0,
+  "pilot": false,
+  "seconds": 1.1337810830009403,
+  "fps": 793.8040363293428
+}

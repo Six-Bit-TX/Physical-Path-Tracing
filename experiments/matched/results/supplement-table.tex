@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\caption{Does stopping the driver history help? Intervals are percentile bootstrap ranges (95\%, 20,000 draws) over ten paired recording ratios. Wins count P beating H. The final four columns are P frame latencies in milliseconds over all repetitions, including readback. A driver or debris tick advances one road for one step. Work counts are in millions of road ticks.}
+\label{tab:paired}
+\centering\small\setlength{\tabcolsep}{2.8pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrrrrr@{}}
+\toprule
+View & Ticks & H driver & P driver & P debris & F/P interval & H/P interval & Wins & p50 & p95 & p99 & Max \\
+\midrule
+Waterfront & 1,024 & 0.137 & 0.056 & 0.050 & [4.470, 4.597] & [1.010, 1.048] & 9 & 0.73 & 0.98 & 1.01 & 2.99 \\
+Waterfront & 4,096 & 1.335 & 0.720 & 0.201 & [3.217, 3.320] & [0.998, 1.014] & 8 & 0.19 & 0.90 & 1.01 & 2.23 \\
+Waterfront & 10,240 & 5.806 & 3.514 & 0.502 & [2.344, 2.430] & [1.012, 1.053] & 10 & 0.12 & 0.81 & 1.02 & 1.82 \\
+Scan & 10,240 & 9.482 & 5.529 & 1.303 & [2.077, 2.147] & [1.033, 1.067] & 10 & 0.14 & 0.91 & 1.06 & 2.77 \\
+Held out & 10,240 & 10.168 & 6.242 & 1.690 & [1.910, 2.034] & [1.023, 1.068] & 9 & 0.12 & 1.10 & 1.44 & 3.40 \\
+Whole map & 10,240 & 10.486 & 10.486 & 10.486 & [0.990, 1.001] & [0.993, 0.999] & 1 & 1.27 & 4.90 & 6.29 & 10.68 \\
+\bottomrule
+\end{tabular*}
+\end{table*}

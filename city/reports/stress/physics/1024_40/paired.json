@@ -1,0 +1,41 @@
+{
+  "diameter": 1024,
+  "speed_mps": 40,
+  "physics_only": true,
+  "reference": "full",
+  "frames": 1800,
+  "exact_fields": [
+    "frame",
+    "grain_pairs",
+    "obstacle_hits",
+    "transmitted_J",
+    "ball_y",
+    "speed",
+    "broken",
+    "direct",
+    "secondary",
+    "moving",
+    "contacts",
+    "spin_rad",
+    "strain_J",
+    "ball_work_J",
+    "fragment_sites"
+  ],
+  "poses_sha256": null,
+  "digest": [
+    "d01584d4b438c827",
+    "8b48c3e014c8fb5e",
+    "76019c7c8f39bdc6",
+    "325226f721b71cee"
+  ],
+  "digest_order": [
+    "anchors",
+    "bodies",
+    "poses",
+    "strain"
+  ],
+  "ppt_csv_sha256": "4df06a3568a99250802ad839a9c3a5e28e0e38a20cd2d41a8fac59a74a5065a0",
+  "reference_csv_sha256": "1b115c8792397d0c07f9cdcfa5bd4b3a821d8c7131a56cbe54d0a7df5eae179c",
+  "speedup": 2.3779581665589027,
+  "physics_speedup": 2.3779891276341862
+}

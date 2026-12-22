@@ -1,0 +1,2 @@
+sweep_reuse frames 2560 pixels 25276416000 revisited 107088449 key_mismatch 0 rgb_mismatch 0
+coarse_reuse frames 2560 pixels 25276416000 revisited 94459986 key_mismatch 0 rgb_mismatch 0

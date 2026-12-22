@@ -1,0 +1,22 @@
+{
+  "scenario": "independent",
+  "districts": 256,
+  "frames": 1800,
+  "block": 15,
+  "seconds": {
+    "ppt": 4.381801910982176,
+    "full": 5.0020199220089125
+  },
+  "ran_first_s": {
+    "ppt": 2.2444114060053835,
+    "full": 2.5212631300164503
+  },
+  "ran_second_s": {
+    "ppt": 2.1373905049767927,
+    "full": 2.4807567919924622
+  },
+  "speedup": 1.1415440550774956,
+  "binary_sha256": "4ccaf09f288246f36fe9d07461e1322c0adf88c30ea085b33c425bc59ec10698",
+  "exact_rgb": true,
+  "exact_bare": true
+}

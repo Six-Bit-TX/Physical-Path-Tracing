@@ -1,0 +1,21 @@
+PASS 16 m at 14 m/s, PPT 261.76 FPS, full 115.98 FPS, 2.26×, 0 late frames, 18,750,240 changed pixel samples on return, 1800 decoded frames
+PASS 16 m at 30 m/s, PPT 237.12 FPS, full 114.34 FPS, 2.07×, 0 late frames, 21,318,480 changed pixel samples on return, 1800 decoded frames
+PASS 16 m at 40 m/s, PPT 252.62 FPS, full 112.42 FPS, 2.25×, 0 late frames, 24,241,680 changed pixel samples on return, 1800 decoded frames, matched controls eager, shared
+PASS 32 m at 14 m/s, PPT 203.38 FPS, full 84.26 FPS, 2.41×, 0 late frames, 29,076,488 changed pixel samples on return, 1800 decoded frames
+PASS 32 m at 30 m/s, PPT 221.93 FPS, full 85.28 FPS, 2.60×, 0 late frames, 35,301,194 changed pixel samples on return, 1800 decoded frames
+PASS 32 m at 40 m/s, PPT 216.65 FPS, full 84.70 FPS, 2.56×, 0 late frames, 37,467,501 changed pixel samples on return, 1800 decoded frames
+PASS 64 m at 14 m/s, PPT 163.08 FPS, full 94.73 FPS, 1.72×, 0 late frames, 38,644,641 changed pixel samples on return, 1800 decoded frames
+PASS 64 m at 30 m/s, PPT 176.57 FPS, full 98.34 FPS, 1.80×, 0 late frames, 45,120,851 changed pixel samples on return, 1800 decoded frames
+PASS 64 m at 40 m/s, PPT 143.38 FPS, full 98.30 FPS, 1.46×, 0 late frames, 49,898,122 changed pixel samples on return, 1800 decoded frames
+PASS 128 m at 14 m/s, PPT 162.10 FPS, full 81.06 FPS, 2.00×, 0 late frames, 47,322,236 changed pixel samples on return, 1800 decoded frames
+PASS 128 m at 30 m/s, PPT 129.28 FPS, full 80.79 FPS, 1.60×, 0 late frames, 69,198,640 changed pixel samples on return, 1800 decoded frames
+PASS 128 m at 40 m/s, PPT 115.83 FPS, full 77.47 FPS, 1.50×, 0 late frames, 82,910,965 changed pixel samples on return, 1800 decoded frames, matched controls eager, shared
+PASS 256 m at 14 m/s, PPT 148.21 FPS, full 79.37 FPS, 1.87×, 0 late frames, 35,314,229 changed pixel samples on return, 1800 decoded frames
+PASS 256 m at 30 m/s, PPT 113.29 FPS, full 69.54 FPS, 1.63×, 0 late frames, 51,213,359 changed pixel samples on return, 1800 decoded frames
+PASS 256 m at 40 m/s, PPT 105.58 FPS, full 67.18 FPS, 1.57×, 0 late frames, 56,488,761 changed pixel samples on return, 1800 decoded frames
+PASS 512 m at 14 m/s, PPT 132.14 FPS, full 69.87 FPS, 1.89×, 0 late frames, 20,028,946 changed pixel samples on return, 1800 decoded frames
+PASS 512 m at 30 m/s, PPT 96.65 FPS, full 56.99 FPS, 1.70×, 0 late frames, 35,365,682 changed pixel samples on return, 1800 decoded frames
+PASS 512 m at 40 m/s, PPT 87.82 FPS, full 50.77 FPS, 1.73×, 0 late frames, 37,966,563 changed pixel samples on return, 1800 decoded frames
+PASS 1024 m at 14 m/s, PPT 120.26 FPS, full 64.68 FPS, 1.86×, 1 late frames, 9,698,032 changed pixel samples on return, 1800 decoded frames
+PASS 1024 m at 30 m/s, PPT 77.42 FPS, full 49.21 FPS, 1.57×, 0 late frames, 20,261,145 changed pixel samples on return, 1800 decoded frames
+PASS 1024 m at 40 m/s, PPT 69.86 FPS, full 40.27 FPS, 1.73×, 3 late frames, 21,925,220 changed pixel samples on return, 1800 decoded frames, matched controls eager, shared

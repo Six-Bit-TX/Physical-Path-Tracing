@@ -1,0 +1,39 @@
+Loaded 18025124 candidates, 10348204 eligible, 903.899 ms
+Sweep index 183.468 ms, 176057028 bytes
+Camera 39.7433 ms, 375611 breakable ray intersections
+waterfront camera plan 2.11519 ms, 49 visible, 567 drivers
+waterfront queue build 6.0353 ms
+waterfront 0 full 944.928 region 320.408 PPT 297.683 ms
+waterfront 1 full 947.571 region 320.617 PPT 297.566 ms
+waterfront 2 full 1470.82 region 578.591 PPT 512.188 ms
+waterfront 3 full 1227.38 region 380.603 PPT 360.112 ms
+scan camera plan 2.30053 ms, 222 visible, 926 drivers
+scan queue build 7.27229 ms
+scan 0 full 1253.95 region 629.434 PPT 543.316 ms
+scan 1 full 1393.12 region 483.106 PPT 467.879 ms
+scan 2 full 947.426 region 385.594 PPT 360.33 ms
+scan 3 full 1092.75 region 534.216 PPT 480.563 ms
+reveal camera plan 4.47255 ms, 86 visible, 853 drivers
+reveal queue build 67.9735 ms
+reveal 0 full 948.042 region 340.278 PPT 319.353 ms
+reveal 1 full 1197.44 region 506.981 PPT 496.922 ms
+reveal 2 full 1480.94 region 454.443 PPT 440.651 ms
+reveal 3 full 947.905 region 340.602 PPT 320.748 ms
+cuts camera plan 2.23927 ms, 168 visible, 1001 drivers
+cuts queue build 10.3806 ms
+cuts 0 full 979.177 region 418.196 PPT 418.973 ms
+cuts 1 full 1041.49 region 520.419 PPT 451.076 ms
+cuts 2 full 1590.89 region 619.389 PPT 586.738 ms
+cuts 3 full 942.067 region 407.561 PPT 392.314 ms
+quarter camera plan 3.67655 ms, 554 visible, 1024 drivers
+quarter queue build 10.5113 ms
+quarter 0 full 1007.49 region 721.508 PPT 719.434 ms
+quarter 1 full 1500.86 region 1112.31 PPT 1145.92 ms
+quarter 2 full 1005.1 region 721.345 PPT 719.546 ms
+quarter 3 full 1421.98 region 1175.73 PPT 1069.14 ms
+city camera plan 46.0677 ms, 1024 visible, 1024 drivers
+city queue build 87.0793 ms
+city 0 full 1674.66 region 1783.79 PPT 1779.66 ms
+city 1 full 1787.65 region 1788.79 PPT 1888.38 ms
+city 2 full 1856.05 region 1828.36 PPT 1860.33 ms
+city 3 full 1415.86 region 1423.66 PPT 1422.9 ms

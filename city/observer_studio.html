@@ -1,0 +1,1067 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Interactive Physical Path Tracing experiments in MatrixCity. Explore an overhead film, inspect debris, change the camera footprint and compare GPU timings.">
+<title>MatrixCity · Physical Path Tracing</title>
+<style>
+:root{--paper:#0a1017;--panel:#111a24;--dark:#0b131d;--hair:#273644;--ink:#f2f6fc;--soft:#a9bacb;--teal:#6ae7d0;--gold:#ffb768;--sky:#83c1ff;--muted:#92a6bc;--mono:"SFMono-Regular","Liberation Mono",Consolas,monospace;--round:14px;scroll-padding-top:76px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+body,button,select,a{-webkit-tap-highlight-color:transparent}
+a{text-decoration:none;color:inherit}
+button,select,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--teal)}
+button{border:0;background:transparent;display:inline-flex;gap:7px;align-items:center;justify-content:center;user-select:none;padding:0}
+button:disabled{cursor:default;opacity:.35}
+:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
+button:hover:not(:disabled),a:hover{color:var(--teal)}
+svg{display:block;overflow:visible}
+.icon{height:19px;width:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.section,.bar{width:min(92vw,1400px);margin:0 auto}
+header{position:sticky;top:0;z-index:8;background:rgba(10,16,23,.96);backdrop-filter:blur(15px);border-bottom:1px solid #263341}
+.bar,nav,.inline,.marker,.values,.legend,.row,.segments,.heading,.bottom,.pair,.playerbar,.scale{display:flex;align-items:center}
+.row,.heading,.bottom,.bar,.values,.pair,.scale{justify-content:space-between}
+.bar{height:64px;gap:26px}
+.brand{display:flex;align-items:center;gap:11px;letter-spacing:-.045em;font-size:18px;font-weight:640;white-space:nowrap}
+.logo{width:29px;height:32px;color:var(--teal)}
+nav{height:100%;gap:clamp(18px,2.7vw,43px);font-size:14px;letter-spacing:-.01em;font-weight:500;color:var(--soft)}
+nav a{height:100%;display:flex;align-items:center;position:relative}
+nav [aria-current]{color:var(--ink)}
+nav [aria-current]::after{content:"";position:absolute;bottom:-1px;left:0;right:0;background:var(--teal);height:2px}
+.file{color:var(--soft);font-size:14px;font-weight:500;gap:8px;white-space:nowrap}
+.file svg{width:16px}
+#intervention{display:block;width:100%;aspect-ratio:16/9;background:#080d14;border-radius:10px;border:1px solid var(--hair)}
+#pressure .heading h2{max-width:25ch}
+#pressure .intro{max-width:54ch}
+#jumpPressure{border:0;padding:0;gap:8px;background:transparent}
+#jumpPressure button{padding:6px 13px;border:1px solid #375160;color:var(--ink)}
+#jumpPressure button:hover{color:var(--teal);border-color:var(--teal)}
+#pressureMarker{font:13px var(--mono);color:var(--teal)}
+.shortName{display:none}
+.kicker,.mono,.fine{font:12px/1.45 var(--mono)}
+.kicker,.fine{letter-spacing:.095em;text-transform:uppercase;color:var(--teal);font-weight:600}
+.fine{color:var(--soft);font-size:11px}
+.mono{letter-spacing:.015em;font-size:13px;color:var(--soft)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:"Inter Display",Inter,system-ui,sans-serif;line-height:1.13;font-weight:570;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(32px,3.25vw,49px)}
+h2{font-size:clamp(30px,3.1vw,43px)}
+h3{font-size:21px;letter-spacing:-.019em}
+p{line-height:1.65;color:var(--soft)}
+#recording{padding:clamp(26px,4vh,55px) 0 48px}
+.heading{gap:18px;align-items:end;margin-bottom:23px}
+.heading .kicker,.chapter .kicker{margin-bottom:9px}
+.intro{color:var(--soft);font-size:15px;max-width:41ch;padding-bottom:2px}
+.intro strong{font-weight:620;color:var(--teal)}
+.replay{margin:33px 0 0;display:grid;grid-template-columns:1.14fr 1fr;align-items:center;gap:clamp(26px,6vw,100px)}
+.replay h3{font-size:24px;margin-bottom:9px}
+.replay p{font-size:15px}
+.replay .barline{margin-bottom:15px}
+.replay .track{height:11px}
+.chapter{padding:56px 0 64px;border-top:1px solid var(--hair)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(288px,24vw,360px);border:1px solid var(--hair);border-radius:var(--round);overflow:hidden;background:var(--panel)}
+.play{position:relative;display:flex;align-items:center;flex-direction:column;min-width:0;background:#0a1119;isolation:isolate}
+.play:fullscreen{justify-content:center;background:#030609}
+.play:fullscreen .clip{width:min(100vw, calc((100vh - 69px)*1.74));flex:none}
+.play:fullscreen .playerbar{max-width:1550px;min-height:62px;width:100%;flex:none}
+.play:fullscreen .timeline{max-width:1550px}
+.clip{width:100%;position:relative;aspect-ratio:2960/1700;margin:auto;background:#0a1119;overflow:hidden;cursor:pointer}
+#film{width:103.783784%;height:112.941177%;position:absolute;top:-8.352941%;left:-1.891892%;object-fit:fill}
+#film:focus{outline:none}
+.overlay{position:absolute;z-index:1;pointer-events:none;top:3.4%;font:600 12px/1 var(--mono);color:#f1f9ff;letter-spacing:.04em;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:5px;background:rgba(8,15,23,.82)}
+.city{left:2.1%}.port{left:52.75%}
+.port::before{content:"";width:8px;height:8px;box-shadow:0 0 0 1.5px var(--teal)}
+.ruler{position:absolute;bottom:3.1%;right:52.45%;font:500 11px var(--mono);text-shadow:0 1px 3px #000;pointer-events:none;color:#edf3fa;background:#0c1824a0;padding:3px 6px;border-radius:4px}
+.ruler::before{display:block;content:"";position:absolute;height:4px;border:solid currentColor;border-width:0 1px 1px;right:100%;bottom:44%;width:8.45cqw}
+.ruler.right{right:2%}
+.ruler.right::before{width:6.76cqw}
+.clip{container-type:inline-size}
+.timeline{position:relative;min-height:3px;width:100%;background:#354453;z-index:3}
+.timeline i{background:var(--teal);position:absolute;height:100%;left:0;top:0;width:var(--time,0%)}
+.timeline i::after{content:"";position:absolute;width:11px;height:11px;background:var(--teal);border-radius:100%;right:-6px;top:50%;transform:translateY(-50%);box-shadow:0 0 0 2px #162734}
+.rangebox{position:absolute;inset:0;width:100%;height:100%;z-index:3;opacity:0;margin:0;cursor:ew-resize}
+.timeline .rangebox{top:-9px;height:21px}
+.timeline:focus-within,.framechart:focus-within,.wipe:focus-within{outline:2px solid var(--teal);outline-offset:-1px}
+.playerbar{width:100%;min-height:60px;gap:9px;padding:8px 15px;background:#111c27}
+.playerbar button,.smallbtn{height:34px;width:34px;flex:none;border-radius:7px}
+.playerbar button:hover:not(:disabled),.smallbtn:hover:not(:disabled){background:#233343}
+.playerbar .primary{border-radius:100%;background:var(--teal);color:#0b231f;width:36px;height:36px;margin-right:3px}
+.playerbar .primary:hover:not(:disabled){color:#0b231f;background:#a0f9e9}
+.primary svg{width:18px;height:18px}
+.playerbar select{font-size:14px;background:#1d2a37;border:1px solid #34404d;padding:4px 7px;border-radius:6px;font-weight:560}
+.playerbar .time{font:14px var(--mono);padding-left:6px}
+.subtle{color:var(--muted)}
+.spacer{flex:1}
+#filmError{position:absolute;inset:0;padding:10%;background:#0b131ef7;display:grid;align-content:center;font-size:16px}
+#filmError a{color:var(--teal)}
+#current{border-left:1px solid var(--hair);padding:clamp(17px,2vw,30px);display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+#current .row{gap:12px}
+#ballcount{font:570 clamp(34px,3.4vw,55px)/1.15 "Inter Display",Inter,sans-serif;letter-spacing:-.045em}
+.lead{margin:9px 0 13px;display:flex;align-items:baseline;gap:8px}
+.measure{height:4px;border-radius:3px;background:#314052;overflow:hidden}
+.measure i{display:block;height:100%;background:var(--teal)}
+.pair{gap:12px;margin:18px 0 0;color:var(--soft);font-size:13px}
+.pair strong{display:block;color:var(--ink);margin-top:2px;font-size:20px;letter-spacing:-.025em;font-weight:520;line-height:1.4}
+.rule{height:1px;background:var(--hair)}
+#current h3{margin:0 0 10px;font-size:17px}
+#current p,.caption{color:var(--soft);font-size:13px;line-height:1.55}
+#current .caption{margin-top:10px}
+#current .legend{margin:5px 0;justify-content:space-between;font-size:13px;color:var(--soft)}
+#telemetry{margin-bottom:12px}
+#telemetry button{font-size:12px;padding:4px 6px;min-height:26px}
+#telemetry button[aria-pressed=true]{color:var(--teal)}
+.scores[data-view="refresh"] .quality,.scores[data-view="quality"] .refresh{display:none}
+.scores[data-view="refresh"] .framechart .tag{bottom:100%}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend strong{font:500 13px/1.5 var(--mono);color:var(--ink)}
+.dot{display:inline-block;border-radius:50%;width:8px;height:8px;flex:none;background:currentColor}
+.sky{color:var(--sky)}.gold{color:var(--gold)}.teal{color:var(--teal)}
+.framechart{position:relative;margin-top:13px;width:100%;height:clamp(78px,8vw,130px);font:11px var(--mono);color:var(--soft)}
+.framechart svg{width:100%;height:100%}
+.framechart .tag{position:absolute;right:0;bottom:50%;transform:translateY(50%);padding:2px 0 2px 6px;background:var(--panel)}
+.framechart i{position:absolute;top:0;bottom:0;width:1px;background:#eff5fb87;pointer-events:none}
+.framechart b{position:absolute;width:9px;height:9px;background:currentColor;left:0;transform:translate(-45%,-50%);border-radius:50%;border:1px solid var(--panel)}
+.timeaxis{display:flex;justify-content:space-between;font:11px var(--mono);color:var(--muted);margin:7px 0 0}
+#current a{font-size:13px;color:var(--teal);display:inline-flex;align-items:center;gap:6px}
+.bottom{gap:16px;flex-wrap:wrap;margin:14px 0 0;font-size:13px;color:var(--muted)}
+.bottom button{font-size:13px;color:var(--ink)}.bottom button:hover{color:var(--teal)}
+.bottom svg,.inline svg{width:16px;height:16px}
+.segments{gap:3px;background:#0c141d;border:1px solid var(--hair);border-radius:9px;padding:4px;flex-wrap:wrap}
+.segments button{flex:auto;min-height:31px;font-weight:530;border-radius:5px;color:var(--soft);padding:4px 13px;font-size:13px}
+.segments [aria-pressed=true]{background:#253748;color:var(--ink);box-shadow:0 1px 3px #05091155}
+.segments button:hover{color:var(--teal)}
+.comparison{display:grid;grid-template-columns:minmax(0,1.68fr) minmax(270px,1fr);gap:clamp(26px,4vw,70px);align-items:center}
+.wipe{--split:50%;position:relative;aspect-ratio:1.6;isolation:isolate;border-radius:11px;background:#10161e;overflow:hidden;border:1px solid var(--hair)}
+.wipe img{position:absolute;width:100%;height:100%;inset:0;object-fit:fill;image-rendering:pixelated;pointer-events:none;user-select:none}
+#leftImage{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.wipe .tag{position:absolute;font:550 12px var(--mono);color:#edf7fd;padding:7px 10px;border-radius:5px;left:12px;bottom:12px;background:#08111ada;pointer-events:none}
+.wipe .rightTag{left:auto;right:12px}
+#divide{position:absolute;top:0;bottom:0;width:2px;background:var(--teal);left:var(--split);margin-left:-1px;box-shadow:0 1px 4px #0009}
+#divide .handle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;background:var(--teal);color:#0b241f;border-radius:50%;width:38px;height:38px;box-shadow:0 2px 14px #0006}
+.wipebar{gap:10px;margin:9px 0;font-size:14px}
+input[type=range]:not(.rangebox){min-width:62px;flex:1;height:5px}
+.wipebar span{white-space:nowrap}
+.readout h3{font-size:24px;margin:0 0 12px}
+.readout p{font-size:15px}
+.psnr{margin:27px 0 18px;display:grid;gap:16px}
+.track{height:8px;background:#202f3e;position:relative;border-radius:2px}
+.track::after{content:"";height:100%;display:block;background:var(--line,var(--teal));width:var(--pct);border-radius:2px}
+.psnr .track::before{content:"";position:absolute;height:16px;width:1px;background:#e4ecf1;top:-4px;left:62.5%}
+.barline .row{margin-bottom:7px;gap:7px;font-size:14px}
+.barline strong{font:530 14px var(--mono);white-space:nowrap}
+.readout .callout{border-left:2px solid var(--gold);padding-left:14px;color:var(--ink);font-size:14px;line-height:1.65}
+#costgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5vw,90px);margin:30px 0 0;align-items:start}
+.chart-card{padding:24px 25px 27px;border:1px solid var(--hair);border-radius:12px;background:var(--panel)}
+#bars{display:grid;gap:22px;margin-top:25px}
+#bars .track{height:13px}
+#bars .track::after,.psnr .track::after{transition:width .22s ease}
+#counts [aria-pressed=true]{color:var(--teal)}
+.numline{margin:26px 0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.numline strong{display:block;font-size:32px;letter-spacing:-.03em;font-weight:550;line-height:1.35}
+.numline span{font-size:13px;color:var(--soft)}
+#cameraGrid{display:grid;grid-template-columns:minmax(250px, .94fr) minmax(320px,1.4fr);gap:clamp(24px,6vw,104px);align-items:start}
+#cameraGrid figure{margin:0}
+#cameraGrid .route-key{gap:8px 18px;font-size:13px;flex-wrap:wrap;margin:10px 0 8px;color:var(--soft)}
+#cameraGrid .route-key b{color:var(--ink);font-weight:500}
+#cameraGrid summary{cursor:pointer;color:var(--teal);font-size:14px}
+#cameraGrid details{margin-top:14px}
+#cameraGrid details p{font-size:14px;margin:10px 0}
+#cameraGrid .trace{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--soft);align-items:center}
+#cameraGrid .trace button{font-size:13px;gap:6px;color:var(--teal);min-height:26px;border-bottom:1px solid #275551}
+#late{border-top:1px solid var(--hair);margin-top:16px;padding-top:15px}
+#late h3{font-size:18px;margin:0 0 8px}
+#late .row{font-size:14px;color:var(--soft);gap:12px;flex-wrap:wrap}
+#late b{font-weight:550;color:var(--ink)}
+#prediction .intro{max-width:45ch}
+#prediction .segments{flex-wrap:nowrap}
+#prediction .segments button{white-space:nowrap}
+#prediction .body{display:grid;grid-template-columns:1.07fr 2fr;gap:clamp(25px,4.5vw,74px);align-items:start}
+#prediction p{font-size:15px}
+#prediction table{border-collapse:collapse;width:100%;font-size:14px}
+#prediction thead th{color:var(--soft);font-size:13px;font-weight:500;padding-top:0}
+#prediction td,#prediction th{border-bottom:1px solid var(--hair);text-align:right;padding:15px 0 15px 12px;font-weight:500;line-height:1.3}
+#prediction th:first-child{padding-left:0;text-align:left}
+#prediction tbody td{font:14px/1.3 var(--mono)}
+#prediction td i{margin:6px 0 0 auto;width:var(--length);height:3px;display:block;background:#607488;border-radius:2px}
+#prediction td.fast{color:var(--teal)}
+#prediction td.fast i{background:var(--teal)}
+#prediction .caption{font-size:13px;margin-top:12px;line-height:1.6}
+#outcome{border-left:2px solid var(--teal);padding-left:14px;margin:19px 0 4px}
+#prediction details{margin-top:16px}
+#prediction summary{cursor:pointer;font-size:14px;color:var(--teal)}
+#prediction details p{font-size:14px;margin-top:10px}
+#prediction #latency{padding-top:18px;margin-top:24px;border-top:1px solid var(--hair)}
+#latency summary{font-weight:560}
+#latency .legend{flex-wrap:wrap;gap:7px 24px;font-size:13px;margin:20px 0 17px;color:var(--soft)}
+.heat{display:grid;grid-template-columns:155px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:14px;margin:10px 0}
+.heat output{text-align:right;white-space:nowrap;font:13px var(--mono)}
+.heat canvas{width:100%;height:18px;border-radius:3px;cursor:crosshair}
+#latency .heat button{color:var(--teal);font-size:13px;justify-content:flex-start}
+#heatTime{margin:0;width:100%;accent-color:var(--teal)}
+#routeTime{width:90px}
+#route-map{border-radius:12px;overflow:hidden;display:block;width:100%;aspect-ratio:2904/3400;background:#111b26}
+#route-map image{opacity:.85}
+#cameraGrid .track{height:11px}
+#mapBars{display:grid;gap:13px}
+#scenes{display:flex;flex-wrap:wrap;gap:8px;margin:19px 0 20px}
+#scenes button{font-size:14px;border:1px solid #394857;border-radius:6px;padding:7px 12px}
+#scenes [aria-pressed=true]{color:var(--teal);background:#153033;border-color:#459a8e}
+.camera-lead{margin:18px 0 12px;border-top:1px solid var(--hair);padding-top:16px;font-size:15px}
+.footnote{font-size:14px;color:var(--soft);max-width:87ch}
+#data h3{margin-bottom:14px}
+#data .files{display:flex;gap:8px 28px;flex-wrap:wrap;align-items:center;margin-top:24px}
+.files a{display:flex;align-items:center;color:var(--teal);font-size:14px;border-bottom:1px solid #356f68}
+footer .bar{height:auto;border-top:1px solid var(--hair);padding:22px 0 34px;color:var(--soft);font-size:13px}
+@media(max-width:1170px){
+.section,.bar{width:94vw}
+#current{padding:18px;gap:13px}
+.intro{font-size:14px;max-width:39ch}
+#current .caption{margin:6px 0 0}
+.pair{margin-top:12px;font-size:12px}.pair strong{font-size:18px}
+.framechart{height:80px}
+#current .lead{margin:2px 0 10px}
+}
+@media(max-width:1020px){
+#pressure .heading h2,#pressure .intro{max-width:none}
+.bar .longName{display:none}
+.bar .shortName{display:inline}
+#prediction .body{grid-template-columns:1fr}
+.layout{grid-template-columns:100%}
+#current{border:0;border-top:1px solid var(--hair);display:grid;grid-template-columns:1fr 1.25fr;gap:28px;padding:21px 24px;align-items:center}
+#current .rule,#current>a{display:none}
+#current .framechart{height:61px;margin-top:8px}
+#current .scores{border-left:1px solid var(--hair);padding-left:24px}
+#current h3{font-size:15px;margin:0 0 3px}
+#current .legend{margin:1px 0}
+#current .row .fine{font-size:10px}
+.heading{align-items:start;flex-direction:column;gap:10px;margin-bottom:19px}
+.heading .kicker{margin-bottom:7px}
+.intro{max-width:72ch}
+.replay{grid-template-columns:1fr}
+.chapter{padding:42px 0}
+.comparison{grid-template-columns:1fr}
+.readout h3{font-size:22px}
+#recording{padding:26px 0 39px}
+#costgrid{grid-template-columns:1fr}
+#cameraGrid{gap:25px}
+.bar{gap:16px}
+.brand{font-size:16px}
+nav{font-size:13px}
+.file{font-size:13px}
+}
+@media(max-width:750px){
+.heat{grid-template-columns:100px minmax(0,1fr) 75px;font-size:12px;gap:6px}
+.heat output{font-size:11px}
+#latency .heat button{font-size:12px}
+.heat canvas{height:22px}
+header{position:static}
+:root{scroll-padding-top:0}
+header .bar{height:auto;flex-wrap:wrap;gap:14px;padding-top:14px}
+.brand{gap:8px;font-size:17px}
+.logo{width:23px;height:26px}
+nav{width:100%;order:3;height:35px;justify-content:space-between;gap:8px}
+nav a{padding-bottom:9px}
+.heading .kicker{font-size:10px}
+.overlay{font-size:10px;padding:6px 7px;top:3%}
+.ruler{font-size:9px}
+.bottom{gap:9px}
+#cameraGrid{grid-template-columns:1fr}
+#cameraGrid figure{width:min(88%,460px);margin:auto}
+.playerbar{min-height:50px;gap:4px;padding:6px 9px}
+.playerbar .time,.playerbar select{font-size:12px}
+.playerbar .time{padding-left:2px}
+.playerbar button{width:29px;height:30px}
+.playerbar .primary{width:30px;height:30px}
+.segments button{font-size:12px;padding:5px 9px}
+.wipebar{gap:4px}
+#current{padding:18px;gap:18px}
+#current .scores{padding-left:17px}
+#current .pair{display:block;line-height:1.3}
+#current .pair strong{font-size:17px}
+.pair div+div{margin-top:5px}
+}
+@media(max-width:550px){
+#prediction table,#prediction thead th,#prediction tbody td{font-size:11.5px}
+#prediction td,#prediction th{padding:12px 0 12px 5px}
+#prediction .segments{width:100%;flex-wrap:wrap}
+#prediction .segments button{padding:4px 5px}
+.section,.bar{width:92vw}
+#current{grid-template-columns:1fr;gap:12px}
+#current .scores{border:0;padding:13px 0 0;border-top:1px solid var(--hair)}
+#current .pair{display:flex}
+#current .pair div+div{margin-top:0}
+#current .lead{margin:4px 0 7px}
+#current .framechart{height:55px}
+.framechart .tag{font-size:10px}
+#ballcount{font-size:30px}
+#current .legend strong{font-size:12px}
+.playerbar{gap:1px}
+.playerbar .primary{width:28px;height:28px;margin-right:0}
+.playerbar .time{font-size:11px}
+.playerbar select{padding:3px;width:50px;margin-right:3px}
+.barline strong{font-size:12px}
+.barline .row{font-size:13px}
+.chart-card{padding:17px}
+#counts button{padding:2px 9px}
+.numline strong{font-size:28px}
+.wipe .tag{font-size:10px;bottom:6px;left:6px;padding:5px 8px}
+.wipe .rightTag{left:auto;right:6px}
+#divide .handle{width:30px;height:30px}
+.overlay{font-size:9px;padding:5px 6px}
+.timeaxis{margin-top:2px}
+.chapter{padding:31px 0}
+#recording{padding:20px 0 29px}
+h1{font-size:30px}
+h2{font-size:27px}
+.heading .intro{line-height:1.55}
+.readout p{font-size:14px}
+.wipebar .mono{font-size:12px}
+}
+@media(max-width:365px){
+.playerbar #previous,.playerbar #next{display:none}
+.segments button{padding:4px 6px;font-size:11px}
+.wipebar .mono{font-size:11px}
+.wipebar{gap:0}
+.wipebar input{width:62px}
+.wipebar .smallbtn{width:26px}
+#counts button{padding:2px 6px}
+.barline strong,.barline .row{font-size:11px}
+#mode{width:100%}
+.chart-card{padding:14px}
+.brand{font-size:16px}
+nav{gap:5px;font-size:11.5px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4 20 12 6 20Z" fill="currentColor"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5V19M16 5V19" stroke-width="4"/></symbol>
+<symbol id="i-previous" viewBox="0 0 24 24"><path d="M5 5V19M19 5 9 12 19 19Z"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M19 5V19M5 5 15 12 5 19Z"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M3 9V4H8M16 4H21V9M21 15V20H16M8 20H3V15"/></symbol>
+<symbol id="i-exit" viewBox="0 0 24 24"><path d="M3 9H8V4M16 4V9H21M21 15H16V20M3 15H8V20"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M5 3H14L19 8V21H5ZM13 3V9H19M9 13H15M9 17H13"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12H20M14 6 20 12 14 18"/></symbol>
+<symbol id="i-peak" viewBox="0 0 24 24"><path d="M2 12H6L9 4 14 20 17 12H22"/></symbol>
+<symbol id="i-slide" viewBox="0 0 24 24"><path d="M8 7 3 12 8 17M16 7 21 12 16 17"/></symbol>
+</defs></svg>
+<header>
+ <div class="bar">
+ <a class="brand" href="#recording">
+ <svg class="logo" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.75">
+ <path d="m16 1 14 7.5V24l-14 7L2 24V8.5L16 1Z"/><path d="M2 8.5 16 16 30 8.5M16 16V31M9 12.25l14-7.5m-14 15L23 12.25V27M16 24l-7-4.25V12"/>
+ <circle cx="23" cy="12.25" r="2.8" stroke="none" fill="#a8fff0"/>
+ </svg>Physical Path Tracing</a>
+ <nav aria-label="Experiments">
+ <a href="#recording" aria-current="location"><span class="longName">Recording</span><span class="shortName">Film</span></a><a href="#inspector">Debris</a>
+ <a href="#pressure">Pressure</a><a href="#coverage">Camera</a><a href="#prediction">Live</a>
+ <a href="#timings"><span class="longName">Performance</span><span class="shortName">GPU</span></a>
+ </nav>
+ <a href="#data" class="file inline"><svg class="icon"><use href="#i-file"/></svg>Data files</a>
+ </div>
+</header>
+<main>
+<section class="section" id="recording">
+ <div class="heading">
+  <div><div class="kicker">MatrixCity &nbsp; / &nbsp; Overhead observation</div>
+  <h1>One camera, 2,048 rolling balls</h1></div>
+  <p class="intro" id="exactIntro">Reusing unchanged pixels delivered a <strong id="exactGain"></strong> speedup with all debris and <strong>zero pixel differences</strong>.</p>
+ </div>
+ <div class="layout">
+  <div id="player" class="play">
+   <div class="clip" id="clip">
+    <video id="film" muted playsinline preload="auto" aria-label="Whole MatrixCity and waterfront detail from the full simulation"></video>
+    <span class="overlay city">Entire city</span><span class="overlay port">Waterfront · 8×</span>
+    <span class="ruler">1 km</span><span class="ruler right">100 m</span>
+    <div id="filmError" hidden><p>The browser could not play the H.264 recording. <a href="overhead.mp4">Open the original film</a> or scrub the measurements below.</p></div>
+   </div>
+   <div class="timeline"><i></i><input id="seek" class="rangebox" type="range" min="0" max="639" value="0" aria-label="Movie frame"></div>
+   <div class="playerbar">
+    <button class="primary" id="toggle" aria-label="Play" title="Play or pause (Space)"><svg class="icon"><use href="#i-play"/></svg></button>
+    <button id="previous" aria-label="Previous movie frame" title="Previous movie frame (←)"><svg class="icon"><use href="#i-previous"/></svg></button>
+    <button id="next" aria-label="Next movie frame" title="Next movie frame (→)"><svg class="icon"><use href="#i-next"/></svg></button>
+    <span class="time"><span id="seconds">0.13</span><span class="subtle"> / 85.33 s</span></span>
+    <span class="spacer"></span>
+    <select id="speed" aria-label="Playback speed relative to simulated time">
+     <option value=".125">0.5×</option><option value=".25">1×</option><option value=".5">2×</option><option value="1" selected>4×</option><option value="2">8×</option>
+    </select>
+    <button id="expand" title="Fullscreen (F)" aria-label="Fullscreen"><svg class="icon"><use href="#i-full"/></svg></button>
+   </div>
+  </div>
+  <aside id="current" aria-label="Synchronized measurements">
+   <div>
+    <div class="row"><span class="fine">Visible balls</span><span class="mono" id="tick"></span></div>
+    <div class="lead"><span id="ballcount"></span><span class="subtle">/ 2,048</span></div>
+    <div class="measure" aria-hidden="true"><i id="fraction"></i></div>
+    <div class="pair">
+     <div>Moving debris<strong id="moving"></strong></div>
+     <div>Settled debris<strong id="settled"></strong></div>
+    </div>
+    <p class="caption">Pixels where debris is the first surface hit by a vertical ray.</p>
+   </div>
+   <div class="rule"></div>
+   <div class="scores" id="scores" data-view="refresh">
+    <div class="segments" id="telemetry" role="group" aria-label="Recording telemetry">
+     <button data-view="refresh" aria-pressed="true">Pixel reuse</button><button data-view="quality">No debris · PSNR</button>
+    </div>
+    <div class="legend refresh"><span><i class="dot teal"></i>Pixels refreshed</span><strong id="newPixels"></strong></div>
+    <div class="legend refresh"><span>Share of frame</span><strong id="share"></strong></div>
+    <div class="legend quality"><span><i class="dot sky"></i>Entire frame</span><strong id="whole"></strong></div>
+    <div class="legend quality"><span><i class="dot gold"></i>Changed region</span><strong id="active"></strong></div>
+    <div class="framechart">
+     <svg viewBox="0 0 640 50" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 0H640M0 50H640" stroke="#354353" vector-effect="non-scaling-stroke"/>
+      <path d="M0 25H640" stroke="#8799ae" class="quality" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>
+      <polyline id="wholeLine" class="quality" stroke="var(--sky)" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"/>
+      <polyline id="activeLine" class="quality" stroke="var(--gold)" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"/>
+      <defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="var(--teal)" stop-opacity=".25"/><stop offset="100%" stop-color="var(--teal)" stop-opacity=".015"/></linearGradient></defs>
+      <polygon class="refresh" id="area" fill="url(#fade)" />
+      <polyline class="refresh" id="refreshLine" stroke="var(--teal)" stroke-width="1.75" fill="none" vector-effect="non-scaling-stroke"/>
+     </svg>
+     <span class="tag quality">25 dB</span><span class="tag refresh">1.0%</span>
+     <i id="marker"><b class="sky quality" id="wholeDot"></b><b class="gold quality" id="activeDot"></b><b class="teal refresh" id="refreshDot"></b></i>
+     <input class="rangebox" type="range" id="chartSeek" min="0" max="639" value="0" aria-label="Seek on the measurement trace">
+    </div>
+    <div class="timeaxis"><span>0 s</span><span>85.33 s</span></div>
+   </div>
+   <a id="goCrop" href="#inspector">Inspect the nearest sample <svg class="icon"><use href="#i-arrow"/></svg></a>
+  </aside>
+ </div>
+ <div class="bottom">
+ <span>Full simulation &nbsp;·&nbsp; 1,024 streets &nbsp;·&nbsp; 10 m balls &nbsp;·&nbsp; 120 Hz physics &nbsp;·&nbsp; 10,240 ticks</span>
+ <button id="peak"><svg class="icon teal"><use href="#i-peak"/></svg>Jump to peak moving debris in the film</button>
+ </div>
+ <div class="replay">
+  <div>
+   <h3>The camera refreshed <span class="teal" id="refreshed"></span> of pixels</h3>
+   <p>The fixed camera keeps its previous image. A ball rolling away, a newly exposed surface or incoming debris can mark a pixel for an update. Each frame still checks moving particles, a change mask and up to <span id="heads"></span> rays through breakable material.</p>
+  </div>
+  <div>
+   <div class="barline"><div class="row"><span>Redraw the entire frame</span><strong id="directTime"></strong></div><div class="track" style="--line:#97b4ce;--pct:100%"></div></div>
+   <div class="barline"><div class="row"><span>Reuse unchanged pixels</span><strong id="replayTime"></strong></div><div class="track" id="replayBar"></div></div>
+   <p class="caption" id="replayDetails" style="font-size:13px"></p>
+  </div>
+ </div>
+</section>
+
+<section class="section chapter" id="inspector">
+ <div class="heading">
+ <div><div class="kicker">Image accuracy</div><h2>What disappears without debris?</h2></div>
+ <div id="mode" class="segments" role="group" aria-label="Comparison mode">
+  <button data-mode="wipe" aria-pressed="true">Wipe</button>
+  <button data-mode="full">Full</button><button data-mode="coarse">No debris</button>
+  <button data-mode="difference">Absolute error</button>
+ </div>
+ </div>
+ <div class="comparison">
+  <div>
+   <div class="wipe" id="wipe">
+    <img id="rightImage" alt="Selected street sample">
+    <img id="leftImage" alt="Full simulation">
+    <span class="tag" id="tagLeft">Full</span><span class="tag rightTag" id="tagRight">No debris</span>
+    <div id="divide"><span class="handle"><svg class="icon"><use href="#i-slide"/></svg></span></div>
+    <input class="rangebox" id="split" type="range" min="0" max="100" value="50" aria-label="Fraction of crop showing full simulation">
+   </div>
+   <div class="row wipebar">
+     <button id="cropPrev" class="smallbtn" aria-label="Previous sample"><svg class="icon"><use href="#i-previous"/></svg></button>
+     <input type="range" id="cropTick" min="0" value="0" aria-label="Debris comparison sample">
+     <button id="cropNext" class="smallbtn" aria-label="Next sample"><svg class="icon"><use href="#i-next"/></svg></button>
+     <span id="cropTime" class="mono"></span>
+   </div>
+   <p class="caption">Drag the divider to compare the same street at the same tick. This crop shows a stretch with unusually visible debris. The scores use the entire recording.</p>
+  </div>
+  <div class="readout">
+   <h3>Small objects, persistent tracks</h3>
+   <p>The simplified solver keeps every ball trajectory and break time. It leaves out the motion and final positions of detached particles.</p>
+   <div class="psnr">
+    <div class="barline"><div class="row"><span>Entire frame</span><strong id="globalScore"></strong></div><div id="globalBar" class="track" style="--line:var(--sky)"></div></div>
+    <div class="barline"><div class="row"><span>Changed region</span><strong id="localScore"></strong></div><div id="localBar" class="track" style="--line:var(--gold)"></div></div>
+    <div class="caption">Pooled PSNR across 2,560 frames. The white marks show the 25 dB target. Higher scores mean less error.</div>
+   </div>
+   <div class="callout">Even the intact city with no balls scores <strong id="emptyScore"></strong> overall. The changed region includes every pixel that differs from the intact city in either simulation.</div>
+  </div>
+ </div>
+</section>
+
+<section class="section chapter" id="pressure">
+ <div class="heading">
+  <div><div class="kicker">Waterfront intervention</div><h2>What if we ignore every street outside the frame?</h2></div>
+  <p class="intro">The camera covers 49 streets. Over the run, PPT needs ball and pressure updates from 567 streets to match the full simulation. Muting hidden streets moves one ball as much as <strong id="peakError"></strong> from its reference position.</p>
+ </div>
+ <video id="intervention" controls preload="none" playsinline muted aria-label="Waterfront with and without pressure from offscreen streets"></video>
+ <div class="bottom">
+  <div class="segments" id="jumpPressure" role="group" aria-label="Pressure intervention timestamps">
+   <button id="jumpDelay">Before the signal · 8.00 s</button>
+   <button id="jumpOnset"></button>
+   <button id="jumpMaximum"></button>
+  </div>
+  <span id="pressureMarker"></span>
+ </div>
+ <p class="caption" style="margin-top:13px" id="pressureNote"></p>
+</section>
+<section class="section chapter" id="coverage">
+ <div class="heading">
+  <div><div class="kicker">Observation footprint</div><h2>Which streets can affect the camera?</h2></div>
+  <div id="dispatch" class="segments" role="group" aria-label="Camera scheduling experiment">
+    <button data-dispatch="queues">Separate queues</button>
+    <button data-dispatch="original">Original + live</button>
+  </div>
+ </div>
+ <div id="cameraGrid">
+  <figure>
+   <svg viewBox="0 0 2904 3400" id="route-map" role="img" aria-label="Measured camera footprint over the complete city">
+    <image width="2904" height="3400" id="cityView"/>
+    <path fill="#040811" fill-rule="evenodd" fill-opacity=".48" id="outside"/>
+    <path id="drivers" fill="#ffb768" fill-opacity=".63"/>
+    <path id="grains" fill="#6ae7d0" fill-opacity=".85"/>
+    <path fill="none" stroke="#fff" stroke-width="1.5" vector-effect="non-scaling-stroke" id="journey" stroke-dasharray="4 4"/>
+    <rect fill="#6ae7d0" fill-opacity=".09" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke" id="scope"/>
+   </svg>
+   <div class="row wipebar"><button class="smallbtn" id="routePlay" aria-label="Play camera footprint"><svg class="icon"><use href="#i-play"/></svg></button><input type="range" id="routeTime" min="0" max="2559" value="1279" aria-label="Camera path through simulation"><span id="routeLabel" class="mono"></span></div>
+   <div class="legend route-key"><span><i class="dot teal"></i>With debris <b id="mapGrains"></b></span><span><i class="dot gold"></i>Drivers only <b id="mapDrivers"></b></span></div>
+   <figcaption class="caption">The white outline marks the current viewport. Dashes trace camera motion or other cut positions. Orange streets still update ball motion, breakage and pressure under the planned schedule.</figcaption>
+  </figure>
+  <div class="readout">
+   <p>Choose a recorded camera path. A local view can skip distant debris. The solver still follows pressure signals from outside the view when they can affect a visible street.</p>
+   <div id="scenes" role="group" aria-label="Measured camera paths"></div>
+   <div class="numline"><div><strong id="distinct"></strong><span>Streets in view over the run</span></div><div><strong id="cameraRatio" class="teal"></strong><span>Full time ÷ planned PPT time</span></div></div>
+   <div id="mapBars">
+    <div class="barline"><div class="row"><span>Full simulation</span><strong id="camFull"></strong></div><div class="track" id="camFullBar" style="--line:#97b4ce"></div></div>
+    <div class="barline"><div class="row"><span>Fixed region</span><strong id="camRegion"></strong></div><div class="track" id="camRegionBar" style="--line:#698399"></div></div>
+    <div class="barline"><div class="row"><span>PPT · planned path</span><strong id="camPPT"></strong></div><div class="track" id="camPPTBar"></div></div>
+    <div class="barline" id="liveBar"><div class="row"><span>PPT · live requests</span><strong id="camOnline"></strong></div><div class="track" id="camOnlineBar" style="--line:var(--gold)"></div></div>
+   </div>
+   <div class="camera-lead"><span id="cameraDetail"></span> <span id="equivalence"></span></div>
+   <div id="routeResult" class="callout" style="margin-bottom:14px"></div>
+   <p class="caption">Each bar covers GPU physics and direct rendering for the entire path. Planning and setup are excluded. The time slider only changes the map. <span id="dispatchHint"></span></p>
+   <details><summary>How the schedules work</summary>
+   <p>The full solver advances all streets. The fixed region includes every street the camera will ever see and simulates its debris until the end. It keeps all ball and pressure updates citywide.</p>
+   <p>Planned PPT stops tracking debris after the last observation of each street. It stops updating the other dynamics once a pressure signal can no longer reach a future observation. The pressure network uses a controlled order independent of geography.</p>
+   <p>Live PPT knows only the current and past requests. It advances every ball and pressure signal. When the camera visits a street it reconstructs the missing debris motion, then saves that history for subsequent visits.</p>
+   <p id="queueDescription">The original implementation branches within one GPU kernel. The revised implementation separates streets that need debris from streets that need only the drivers, sending each group to its own kernel. The two tests use separate full simulation measurements.</p>
+   </details>
+   <div id="late" hidden>
+    <h3>Cost of a surprise cut</h3>
+    <div class="row"><span>Live PPT at the cut <b id="firstLatency"></b></span><span>On return <b id="returnLatency"></b></span></div>
+    <div class="trace"><button id="firstCut">Jump to cut ↗</button><button id="returnCut">Jump to return ↗</button></div>
+    <p class="caption" id="latencyNote"></p>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="prediction" class="section chapter">
+ <div class="heading">
+  <div><div class="kicker">Live camera requests</div><h2>How much can we prepare in advance?</h2></div>
+  <div class="segments" id="predictRoutes" role="group" aria-label="Prediction experiment"></div>
+ </div>
+ <div class="body">
+  <div>
+   <p>On demand, a street catches up when the camera first needs it. Prefetching starts nearby streets early using the last eight frames of camera motion. A second variant also advances distant streets in the background.</p>
+   <details>
+    <summary>How much work happens ahead of time?</summary>
+    <p>When the camera moves, the prediction covers 2.5 viewport lengths ahead. Each predicted street can catch up by at most 128 ticks per frame. Background updates keep the remaining streets within 252 ticks, or 2.1 seconds, of simulation time.</p>
+   </details>
+  </div>
+  <div>
+   <table aria-label="Live camera timings in milliseconds">
+    <thead id="predictHead"></thead><tbody id="predictRows"></tbody>
+   </table>
+   <div id="outcome"></div>
+   <p class="caption">GPU milliseconds across runs of 2,560 frames. Total and cut times are medians. P99 and worst use all frame times across trials. Mint highlights each column’s fastest method. <span id="predictMatch"></span></p>
+  </div>
+ </div>
+ <details id="latency">
+  <summary>Inspect individual frame times</summary>
+  <div class="legend">
+   <span><i class="dot" style="color:#365570"></i>Under 1 ms</span>
+   <span><i class="dot teal"></i>1–10 ms</span>
+   <span><i class="dot gold"></i>10–33.3 ms</span>
+   <span><i class="dot" style="color:#fc716b"></i>Over 33.3 ms</span>
+  </div>
+  <div id="heatRows"></div>
+  <div class="heat">
+   <button id="heatWorst">On-demand peak</button>
+   <input type="range" id="heatTime" aria-label="Simulation frame for latency readings" min="0" max="2559" value="0">
+   <output id="heatSeconds"></output>
+  </div>
+  <p class="caption">The strips show the median GPU time for each frame. When several frames share one column, its color shows the slowest. Click a strip to inspect that frame or step through with the slider. A 30 fps recording allows 33.3 ms per frame in real time.</p>
+ </details>
+</section>
+<section id="timings" class="section chapter">
+ <div class="heading">
+  <div><div class="kicker">Citywide GPU measurements</div><h2>Where does the time go?</h2></div>
+  <div class="segments" id="kind" role="group" aria-label="Timed work"><button data-kind="physics">Physics only</button><button data-kind="frames" aria-pressed="true">Physics + rendering</button></div>
+ </div>
+ <div id="costgrid">
+  <div class="chart-card">
+   <div class="row"><span class="fine">Balls</span>
+    <div class="segments" id="counts" role="group" aria-label="Number of balls">
+     <button data-size="256">256</button><button data-size="1024">1,024</button><button data-size="2048" aria-pressed="true">2,048</button>
+    </div>
+   </div>
+   <div id="bars"></div>
+   <p class="caption" style="margin-top:20px" id="timingCaption"></p>
+  </div>
+  <div class="readout">
+   <h3>Same contacts, different search</h3>
+   <p>Street bins hold particles near each ball. The second index stores where each ball can first hit a particle along its path. Both searches agree on every measured release time and every rendered pixel at full detail.</p>
+   <div class="numline"><div><strong id="gain"></strong><span>Full time with bins ÷ full time with sweeps</span></div><div><strong id="win"></strong><span>Trials where sweeps were faster</span></div></div>
+   <div id="gainExplain" class="callout"></div>
+  </div>
+ </div>
+ <div id="controlsCompare" style="margin-top:36px;padding-top:30px;border-top:1px solid #2a3843">
+  <h3>What if both solvers reuse pixels?</h3>
+  <p id="packedNote"></p>
+  <div id="matched" style="display:grid;gap:12px;margin-top:16px"></div>
+ </div>
+</section>
+<section class="section chapter" id="data">
+ <h3>Experiment notes and data</h3>
+ <p class="footnote">The orthographic camera casts one vertical ray every 2 m in each direction, for 2,904 × 3,400 pixels. It records the first opaque hit. We measured raw RGB before compressing the film and muting the static scenery. The movie shows one in four measured frames. Each pair of balls travels along a 128 m lane. Pressure travels between lanes with a fixed delay. Detached particles can hit each other within their original half of a lane. Balls push debris, and debris has no effect on ball motion after release.</p>
+ <div class="files" id="files">
+  <a href="overhead.mp4">Original film ↗</a>
+  <a href="reuse.csv" download>Temporal reuse ↓</a>
+  <a href="reuse_touched.csv" download>Pixel updates ↓</a>
+  <a href="causal.mp4" id="causalFilm">Waterfront film ↗</a>
+  <a href="causal.csv" download id="causalFile">Pressure intervention ↓</a>
+  <a href="reuse_check.txt">Reuse check ↗</a>
+  <a href="paired.csv" download>GPU trials ↓</a>
+  <a href="factorial.csv" download id="packedLink">Matched cache controls ↓</a>
+  <a href="grain.csv" download>Packed contacts ↓</a>
+  <a href="audit.csv" download>Frame measurements ↓</a>
+  <a href="summary.json" download>Summary ↓</a>
+  <a href="render_check.txt">Pixel check ↗</a>
+  <a href="cameras.json" download id="cameraDownload">Camera paths ↓</a>
+  <a href="queues.json" download id="queueDownload">Camera queues ↓</a>
+  <a href="predict.json" download id="predictionDownload">Live prediction ↓</a>
+ </div>
+</section>
+</main>
+<footer><div class="bar"><span>Physical Path Tracing &nbsp; / &nbsp; MatrixCity</span><a href="#recording">Back to film ↑</a></div></footer>
+<script type="application/json" id="results">@@DATA@@</script>
+<script>
+'use strict';
+const $=s=>document.getElementById(s);
+const embedded=@@BUNDLE@@;
+const mediaURLs=new Map();
+function asset(file){
+ const record=embedded[file];
+ if(!record)return file;
+ if(!mediaURLs.has(file)){
+  const binary=atob(record[1]),bytes=new Uint8Array(binary.length);
+  for(let k=0;k<binary.length;k++)bytes[k]=binary.charCodeAt(k);
+  mediaURLs.set(file,URL.createObjectURL(new Blob([bytes],{type:record[0]})));
+ }
+ return mediaURLs.get(file);
+}
+for(const a of document.querySelectorAll('a[href]:not([href^="#"])')){
+ const file=a.getAttribute('href');
+ if(embedded[file]){a.href=asset(file);a.download=file}
+}
+const {frames,stats,crops,cameras,reuse,roads,packed,predictions,queues,causal}=JSON.parse($('results').textContent);
+const options=new URLSearchParams(location.search);
+const fmt=(x,d=0)=>x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const db=x=>fmt(x,2)+' dB', ms=x=>fmt(x,1)+' ms', times=x=>fmt(x,2)+'×';
+function put(id,text){$(id).textContent=text}
+function bar(id,pct){$(id).style.setProperty('--pct',Math.min(100,Math.max(0,pct))+'%')}
+function segmented(id,key,value){
+ for(const button of $(id).querySelectorAll('button'))button.setAttribute('aria-pressed',button.dataset[key]===String(value));
+}
+function dropSection(id){
+ $(id).hidden=true;
+ document.querySelector('nav a[href="#'+id+'"]').hidden=true;
+}
+const sections=Array.from(document.querySelectorAll('nav a'));
+function markCurrent(){
+ const active=sections.filter(a=>!a.hidden && $(a.hash.slice(1)).getBoundingClientRect().top<innerHeight*.3).pop() || sections[0];
+ sections.forEach(a=>a===active?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
+}
+window.addEventListener('scroll',markCurrent,{passive:true});
+put('exactGain',times(reuse.full/reuse.replay));
+if(reuse.full<=reuse.replay)put('exactIntro','Reusing unchanged pixels took '+times(reuse.replay/reuse.full)+' as long as a full redraw, with all debris and zero pixel differences.');
+put('directTime',ms(reuse.full));put('replayTime',ms(reuse.replay));
+put('refreshed',fmt(100*reuse.revisited/reuse.pixels,3)+'%');
+put('heads',fmt(reuse.rays));
+bar('replayBar',100*reuse.replay/Math.max(reuse.full,reuse.replay));
+$('directTime').parentNode.nextElementSibling.style.setProperty('--pct',100*reuse.full/Math.max(reuse.full,reuse.replay)+'%');
+put('replayDetails','Median GPU time for physics and '+fmt(reuse.frames)+' frames with the same contact search. Reuse was faster in '+reuse.wins+' of '+reuse.n+' trials. The extra '+ms(reuse.sort_upload_ms)+' of setup is excluded.');
+const film=$('film'),player=$('player'),last=frames.length-1;
+film.poster=asset('overhead.jpg');film.src=asset('overhead.mp4');
+let frame=-1,dragging=false,filmFailed=false;
+for(const [id,col] of [['wholeLine',3],['activeLine',4]]){
+ $(id).setAttribute('points',frames.map((a,i)=>(640*i/last).toFixed(2)+','+(50-a[col]).toFixed(2)).join(' '));
+}
+const share=n=>n*100/(2904*3400);
+const updates=frames.map((a,i)=>(640*i/last).toFixed(2)+','+(50-50*share(a[5])).toFixed(2)).join(' ');
+$('refreshLine').setAttribute('points',updates);$('area').setAttribute('points','0,50 '+updates+' 640,50');
+$('telemetry').onclick=e=>{
+ const mode=e.target.dataset.view;
+ if(mode){$('scores').dataset.view=mode;segmented('telemetry','view',mode)}
+};
+function update(f){
+ const i=Math.max(0,Math.min(last,f));
+ if(i===frame)return;
+ frame=i;
+ const [balls,moving,still,global,active,fresh]=frames[i], tick=(i+1)*16;
+ const pct=i*100/last+'%', secs=(tick/120).toFixed(2);
+ $('seek').value=$('chartSeek').value=i;
+ $('seek').setAttribute('aria-valuetext',secs+' simulated seconds');
+ $('chartSeek').setAttribute('aria-valuetext',secs+' simulated seconds');
+ player.style.setProperty('--time',pct);$('marker').style.left=pct;
+ $('wholeDot').style.top=(100-2*global)+'%';$('activeDot').style.top=(100-2*active)+'%';
+ put('seconds',secs);put('tick','Tick '+fmt(tick));put('ballcount',fmt(balls));
+ $('fraction').style.width=100*balls/2048+'%';
+ put('moving',fmt(moving));put('settled',fmt(still));
+ put('whole',db(global));put('active',db(active));
+ put('newPixels',fmt(fresh));put('share',fmt(share(fresh),3)+'%');
+ $('refreshDot').style.top=(100-100*share(fresh))+'%';
+}
+function seek(i){
+ film.pause();
+ update(Math.min(last,Math.max(0,Math.round(i))));
+ // Seek inside the requested frame, away from decoder time-base rounding.
+ if(!filmFailed)film.currentTime=(frame+.1)/30;
+}
+function toggle(){
+ if(film.paused){
+  if(frame===last)seek(0);
+  film.play().catch(()=>{if(film.error)fail()});
+ }else film.pause();
+}
+function fail(){
+ filmFailed=true;$('filmError').hidden=false;$('toggle').disabled=true;$('speed').disabled=true;
+}
+function icon(id,symbol,title){
+ $(id).querySelector('use').setAttribute('href','#i-'+symbol);$(id).setAttribute('aria-label',title);
+}
+for(const id of ['seek','chartSeek']){
+ $(id).oninput=e=>seek(+e.target.value);
+ $(id).onpointerdown=()=>{dragging=true;film.pause()};
+}
+window.addEventListener('pointerup',()=>{dragging=false});
+window.addEventListener('pointercancel',()=>{dragging=false});
+$('previous').onclick=()=>seek(frame-1);$('next').onclick=()=>seek(frame+1);
+$('peak').onclick=()=>seek(frames.reduce((a,r,i)=>r[1]>frames[a][1]?i:a,0));
+$('toggle').onclick=toggle;
+$('clip').onclick=()=>{if(!filmFailed)toggle()};
+$('speed').onchange=e=>film.playbackRate=+e.target.value;
+$('expand').hidden=!document.fullscreenEnabled;
+$('expand').onclick=()=>document.fullscreenElement?document.exitFullscreen():player.requestFullscreen();
+document.addEventListener('fullscreenchange',()=>icon('expand',document.fullscreenElement?'exit':'full',document.fullscreenElement?'Exit fullscreen':'Fullscreen'));
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest('button,input,select,a')||$('player').getBoundingClientRect().bottom<50)return;
+ const action={Space:()=>{if(!filmFailed)toggle()},ArrowLeft:()=>seek(frame-1),ArrowRight:()=>seek(frame+1),KeyF:()=>$('expand').click()}[e.code];
+ if(action){e.preventDefault();action()}
+});
+film.addEventListener('play',()=>icon('toggle','pause','Pause'));
+film.addEventListener('pause',()=>icon('toggle','play','Play'));
+film.addEventListener('error',fail);
+film.addEventListener('ended',()=>update(last));
+if(film.error)fail();
+if(film.requestVideoFrameCallback){
+ function advance(_,info){
+  if(!dragging&&!film.seeking&&!film.paused)update(Math.round(info.mediaTime*30));
+  film.requestVideoFrameCallback(advance);
+ }
+ film.requestVideoFrameCallback(advance);
+}else film.addEventListener('timeupdate',()=>{if(!dragging&&!film.paused)update(Math.floor(film.currentTime*30))});
+update(0);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!filmFailed)film.play().catch(()=>{});
+if('IntersectionObserver' in window)new IntersectionObserver(entries=>{
+ if(!entries[0].isIntersecting&&!document.fullscreenElement)film.pause()
+}).observe(player);
+function score(id,barid,key){
+ const x=stats[key].pooled;put(id,db(x));bar(barid,x*100/40);
+}
+score('globalScore','globalBar','sse_frame_psnr_db');score('localScore','localBar','sse_foreground_psnr_db');
+put('emptyScore',db(stats.blank_sse_frame_psnr_db.pooled));
+let cropMode='wipe',cropIndex=0;
+function inspect(index){
+ cropIndex=Math.max(0,Math.min(crops.length-1,index));
+ const item=crops[cropIndex],wipe=cropMode==='wipe';
+ $('cropTick').value=cropIndex;
+ $('cropPrev').disabled=cropIndex===0;$('cropNext').disabled=cropIndex===crops.length-1;
+ put('cropTime',fmt(item.tick/120,2)+' s · '+fmt(item.tick)+' ticks');
+ $('cropTick').setAttribute('aria-valuetext',$('cropTime').textContent);
+ $('leftImage').src=asset(item.full);
+ $('rightImage').src=asset(item[wipe?'coarse':cropMode]);
+ for(const id of ['leftImage','divide','tagRight','split'])$(id).hidden=!wipe;
+ const label={wipe:'Full',full:'Full',coarse:'No debris',difference:'Absolute RGB error · '+item.gain+'×'};
+ put('tagLeft',label[cropMode]);$('rightImage').alt=wipe?'No debris':label[cropMode];
+ divider();
+ segmented('mode','mode',cropMode);
+}
+function divider(){
+ const x=+$('split').value;
+ $('wipe').style.setProperty('--split',x+'%');
+ $('tagLeft').hidden=cropMode==='wipe'&&x<18;
+ $('tagRight').hidden=cropMode!=='wipe'||x>77;
+}
+if(crops.length){
+ $('split').oninput=divider;
+ $('cropTick').max=crops.length-1;
+ $('cropTick').oninput=e=>inspect(+e.target.value);
+ $('cropPrev').onclick=()=>inspect(cropIndex-1);$('cropNext').onclick=()=>inspect(cropIndex+1);
+ $('mode').onclick=e=>{if(e.target.dataset.mode){cropMode=e.target.dataset.mode;inspect(cropIndex)}};
+ function nearest(tick){
+  return crops.reduce((a,r,i)=>Math.abs(r.tick-tick)<Math.abs(crops[a].tick-tick)?i:a,0);
+ }
+ $('goCrop').onclick=()=>{film.pause();inspect(nearest(16*(frame+1)))};
+ inspect(nearest(2048));
+}else{dropSection('inspector');$('goCrop').hidden=true}
+if(causal){
+ const clip=$('intervention'), {first,peak,onset,late}=causal;
+ const seconds=row=>fmt(row.tick/120,2)+' s';
+ clip.poster=asset('causal.jpg');clip.src=asset('causal.mp4');
+ put('peakError',fmt(peak.error,2)+' m');
+ put('jumpOnset','First filmed change · '+seconds(onset));
+ put('jumpMaximum','Largest filmed shift · '+seconds(late));
+ put('pressureNote','The first pixel difference occurred at '+seconds(first)+' after an 8 s pressure delay. The largest measured displacement occurred at '+seconds(peak)+'. The film shows every fourth measurement. Mint outlines in the right view mark reference ball positions.');
+ function jump(tick){
+  clip.pause();clip.preload='auto';clip.currentTime=(tick/16-1+.1)/30;
+  put('pressureMarker','Tick '+fmt(tick)+' · '+fmt(tick/120,2)+' s');
+ }
+ $('jumpDelay').onclick=()=>jump(960);
+ $('jumpOnset').onclick=()=>jump(onset.tick);
+ $('jumpMaximum').onclick=()=>jump(late.tick);
+ clip.onplay=()=>{film.pause();put('pressureMarker','')};
+ clip.onseeked=()=>{
+  const tick=Math.min(10240,16*(1+Math.floor(clip.currentTime*30)));
+  put('pressureMarker',clip.paused?'Tick '+fmt(tick)+' · '+fmt(tick/120,2)+' s':'');
+ };
+ if('IntersectionObserver' in window)new IntersectionObserver(entries=>{
+  if(!entries[0].isIntersecting&&!document.fullscreenElement)clip.pause()
+ }).observe(clip);
+}else{
+ dropSection('pressure');$('causalFilm').hidden=true;$('causalFile').hidden=true;
+}
+let kind='frames',size=2048;
+function setTiming(){
+ if(kind==='frames')size=2048;
+ segmented('counts','size',size);segmented('kind','kind',kind);
+ for(const button of $('counts').querySelectorAll('button'))button.disabled=kind==='frames'&&button.dataset.size!=='2048';
+ const entry=stats[kind+'_'+size],ratio=entry.ratios.indexed_over_sweep;
+ const high=Math.max(...Object.values(entry.ms));
+ $('bars').replaceChildren();
+ for(const [key,label,color] of [['indexed','Full · street bins','#97b4ce'],['sweep','Full · swept contacts','var(--teal)'],['coarse_indexed','No debris · street bins','#b1967e'],['coarse','No debris · swept contacts','var(--gold)']]){
+  const div=document.createElement('div');div.className='barline';
+  div.innerHTML='<div class="row"><span></span><strong></strong></div><div class="track"></div>';
+  div.querySelector('span').textContent=label;div.querySelector('strong').textContent=ms(entry.ms[key]);
+  const style=div.querySelector('.track').style;style.setProperty('--line',color);style.setProperty('--pct',entry.ms[key]*100/high+'%');
+  $('bars').append(div);
+ }
+ put('gain',times(ratio.ratio_of_medians));put('win',ratio.wins+' / '+entry.trials);
+ const note=kind==='frames'?'All four methods redraw 2,560 frames.':'Physics uses larger batches than the recorded runs.';
+ put('timingCaption', 'Median of '+entry.trials+' interleaved trials on a shared RTX PRO 6000. '+note+' Setup, readback and encoding are excluded.');
+ let text=fmt(entry.broken)+' sites break free and the full model processes '+fmt(entry.grain)+' debris contacts.';
+ if(size===2048)text+=' Sweeping visits '+fmt(stats.visits.indexed/stats.visits.sweep,1)+'× fewer candidates. Rendering and the contacts between fragments still take time.';
+ put('gainExplain',text);
+}
+$('kind').onclick=e=>{if(e.target.dataset.kind){kind=e.target.dataset.kind;setTiming()}};
+$('counts').onclick=e=>{if(e.target.dataset.size){size=+e.target.dataset.size;setTiming()}};
+setTiming();
+if(packed){
+ put('packedNote','All four configurations advance every street and retain all debris. Packing the contact tables and reusing pixels gave a '+times(packed.gain)+' speedup over a full redraw. When both solvers reused pixels, the compact solver was '+fmt(packed.same_cache,3)+'× as fast and won '+packed.wins+' of '+packed.n+' trials. Most of the gain came from avoiding repeated rendering.');
+ const maximum=Math.max(...Object.values(packed.ms));
+ for(const [key,name] of Object.entries({sweep:'Standard contacts · redraw',packed:'Packed contacts · redraw',sweep_reuse:'Standard contacts · reuse',packed_reuse:'Packed contacts · reuse'})){
+  const bar=document.createElement('div');bar.className='barline';
+  bar.innerHTML='<div class="row"><span>'+name+'</span><strong>'+fmt(packed.ms[key],1)+' ms</strong></div><div class="track" style="--line:'+(key.includes('reuse')?'#68e8d5':'#97b4ce')+';--pct:'+(100*packed.ms[key]/maximum)+'%"></div>';
+  $('matched').append(bar);
+ }
+}else{$('controlsCompare').hidden=true;$('packedLink').hidden=true}
+const hasQueues=Object.keys(queues).length>0;
+let camera=0,animation=0,splitQueue=hasQueues&&options.get('scheduler')!=='original';
+for(const k of ['dispatch','queueDescription','queueDownload'])$(k).hidden=!hasQueues;
+$('dispatch').onclick=e=>{
+ if(e.target.dataset.dispatch){
+  splitQueue=e.target.dataset.dispatch==='queues';
+  selectCamera(camera)
+ }
+};
+const boxes=roads.map(([u,v,w,h])=>'M'+u+' '+v+'h'+w+'v'+h+'h-'+w+'Z');
+function mapTime(){
+ const c=cameras[camera], w=c.view_w,h=c.view_h,i=+$('routeTime').value;
+ const [x,y]=c.positions[i],t=4*(i+1);
+ $('outside').setAttribute('d','M0 0H2904V3400H0Z M'+x+' '+y+'h'+w+'v'+h+'h-'+w+'Z');
+ for(const [a,v] of Object.entries({x,y,width:w,height:h}))$('scope').setAttribute(a,v);
+ put('routeLabel',fmt(t/120,2)+' s');
+ $('routeTime').setAttribute('aria-valuetext',$('routeLabel').textContent);
+ const grains=[],drivers=[];
+ c.deadlines.forEach(([end,stop],j)=>{
+   if(end>=t)grains.push(boxes[j]);
+   else if(stop>=t)drivers.push(boxes[j]);
+ });
+ for(const [key,items] of [['grains',grains],['drivers',drivers]]){
+  const path=items.join('');
+  if($(key).getAttribute('d')!==path)$(key).setAttribute('d',path);
+ }
+ put('mapGrains',fmt(grains.length));put('mapDrivers',fmt(drivers.length));
+}
+function pauseMap(){
+ cancelAnimationFrame(animation);animation=0;
+ icon('routePlay','play','Play camera footprint');
+}
+function jumpMap(i){
+ pauseMap();$('routeTime').value=i;mapTime();
+}
+$('routePlay').onclick=()=>{
+ if(animation)return pauseMap();
+ const start=+$('routeTime').value>=2559?0:+$('routeTime').value;
+ const now=performance.now();
+ function step(time){
+  const i=Math.min(2559,start+Math.floor((time-now)*.24));
+  if(i!==+$('routeTime').value){$('routeTime').value=i;mapTime()}
+  if(i>=2559)return pauseMap();
+  animation=requestAnimationFrame(step);
+ }
+ icon('routePlay','pause','Pause camera footprint');
+ animation=requestAnimationFrame(step);
+};
+function selectCamera(i){
+ pauseMap();
+ camera=i;segmented('scenes','camera',i);
+ const base=cameras[i],q=queues[base.name];
+ const c=splitQueue?{...base,full_ms:q.ms.full,region_ms:q.ms.region,ppt_ms:q.ms.deadline,online_ms:0,n:q.n,equal:q.equal}:base;
+ const max=Math.max(c.full_ms,c.region_ms,c.ppt_ms,c.online_ms);
+ segmented('dispatch','dispatch',splitQueue?'queues':'original');
+ $('liveBar').hidden=splitQueue;
+ put('dispatchHint',!hasQueues?'':splitQueue?'Choose Original + live to see the earlier scheduler and unplanned requests.':'Choose Separate queues to see the revised planned scheduler.');
+ const stations=Array.from(new Set(c.positions.map(([x,y])=>x+','+y)),p=>p.split(',').map(Number));
+ if(stations.length>4){
+  const path=stations.map(([x,y])=>(x+c.view_w/2)+' '+(y+c.view_h/2));
+  $('journey').setAttribute('d','M'+path.join('L'));
+ }else{
+  $('journey').setAttribute('d',stations.map(([x,y])=>'M'+x+' '+y+'h'+c.view_w+'v'+c.view_h+'h-'+c.view_w+'Z').join(''));
+ }
+ mapTime();
+ put('distinct',fmt(c.unique_roads)+' / 1,024');put('cameraRatio',times(c.full_ms/c.ppt_ms));
+ const gains=c.full_ms>c.ppt_ms,identical=splitQueue&&c.name==='city';
+ $('cameraRatio').className=identical?'':gains?'teal':'gold';
+ const contrast=gains?'Planned PPT finished in '+fmt(c.ppt_ms/c.full_ms*100,1)+'% of the full solver’s time.':'Planned PPT took '+times(c.ppt_ms/c.full_ms)+' as long as full simulation.';
+ const note={
+  waterfront:'The same streets stay in view throughout the run.',
+  scan:'Catching up on demand during the pan took '+times(c.online_ms/c.full_ms)+' as long as full simulation.',
+  reveal:'A surprise cut can still stall a live observer.',
+  cuts:'Returning to four districts repeatedly leaves fewer histories to retire early.',
+  quarter:'The viewport covers a quarter of the city’s bounding rectangle.',
+  city:'Every street remains in view. This schedule saves no physics work and adds overhead.'
+ };
+ const comment=splitQueue?'The planned queues beat full simulation in '+q.wins+' of '+q.n+' trials.':note[c.name];
+ put('routeResult',identical?'Every street remains visible. All three methods dispatch the same full solver. No physics can be skipped in this case.':contrast+' '+(comment||''));
+ $('routeResult').style.borderLeftColor=identical?'var(--muted)':gains?'var(--teal)':'var(--gold)';
+ for(const [id,n] of [['camFull',c.full_ms],['camRegion',c.region_ms],['camPPT',c.ppt_ms],['camOnline',c.online_ms]]){
+  put(id,ms(n));bar(id+'Bar',100*n/max);
+ }
+ put('cameraDetail',fmt(c.view_w)+' × '+fmt(c.view_h)+' pixels over 2,560 frames. Median of '+c.n+' trials.');
+ put('equivalence', c.equal?'All requested images matched the full run.':'This path differed from the reference.');
+ $('equivalence').className=c.equal?'teal':'gold';
+ $('late').hidden=splitQueue||c.name!=='reveal'||!c.frame_ms;
+ if(!$('late').hidden){
+  const f=c.frame_ms;
+  put('firstLatency',ms(f.online.first_cut));put('returnLatency',ms(f.online.return_cut));
+  put('latencyNote','Median cost of one frame. The first cut takes '+fmt(f.full.first_cut,2)+' ms with the full solver and '+fmt(f.deadline.first_cut,2)+' ms with planned PPT.');
+  $('firstCut').onclick=()=>jumpMap(2304);$('returnCut').onclick=()=>jumpMap(2432);
+ }
+}
+if(cameras.length){
+ $('cityView').setAttribute('href',asset('city.jpg'));
+ cameras.forEach((item,i)=>{
+  const button=document.createElement('button');button.textContent=item.label;button.dataset.camera=i;
+  button.onclick=()=>selectCamera(i);$('scenes').append(button);
+ });
+ $('routeTime').oninput=()=>{pauseMap();mapTime()};
+ const target=cameras.findIndex(c=>c.name===(options.get('camera')||'scan'));
+ selectCamera(Math.max(0,target));
+ if(cameras[camera].name==='reveal')jumpMap(2304);
+}else{dropSection('coverage');$('cameraDownload').hidden=true}
+const methods={full:'Full simulation',demand:'On demand',forecast:'Prefetch',bounded:'Prefetch + background'};
+let trace=null;
+function heat(){
+ if(!trace||!$('latency').open)return;
+ const frame=+$('heatTime').value;
+ const timestamp=fmt((frame+1)/30,2)+' s';
+ put('heatSeconds',timestamp);$('heatTime').setAttribute('aria-valuetext',timestamp);
+ for(const canvas of $('heatRows').querySelectorAll('canvas')){
+  const method=canvas.dataset.method, times=trace[method];
+  const w=canvas.width=canvas.clientWidth;
+  canvas.height=18;
+  const ctx=canvas.getContext('2d');
+  for(let x=0;x<w;x++){
+   const a=Math.floor(x*2560/w),b=Math.max(a+1,Math.floor((x+1)*2560/w));
+   let v=0;for(let i=a;i<b;i++)v=Math.max(v,times[i]);
+   ctx.fillStyle=v<1?'#365570':v<10?'#6ae7d0':v<=1000/30?'#ffb768':'#fc716b';
+   ctx.fillRect(x,0,1,18);
+  }
+  const cursor=Math.ceil((frame+1)*w/2560)-1;
+  ctx.fillStyle='#fff';ctx.fillRect(cursor-2,0,1,18);ctx.fillRect(cursor+2,0,1,18);
+  put('value-'+method,fmt(times[frame],times[frame]>100?1:3)+' ms');
+ }
+}
+function jumpPeak(){
+ if(!trace)return;
+ $('heatTime').value=trace.demand.indexOf(Math.max(...trace.demand));heat();
+}
+for(const [tag,label] of Object.entries(methods)){
+ const row=document.createElement('div');row.className='heat';
+ const line=document.createElement('canvas'),value=document.createElement('output');
+ line.dataset.method=tag;value.id='value-'+tag;
+ line.setAttribute('aria-label',label+' frame times');
+ line.onclick=e=>{
+  const low=Math.floor(e.offsetX*2560/line.width);
+  const high=Math.floor((e.offsetX+1)*2560/line.width);
+  let pick=low;
+  for(let n=low+1;n<high;n++)if(trace[tag][n]>trace[tag][pick])pick=n;
+  $('heatTime').value=pick;heat();
+ };
+ row.append(label,line,value);$('heatRows').append(row);
+}
+$('latency').ontoggle=heat;$('heatTime').oninput=heat;$('heatWorst').onclick=jumpPeak;
+window.addEventListener('resize',heat,{passive:true});
+function predict(i){
+ const data=predictions[i];
+ segmented('predictRoutes','route',i);
+ const keys=Object.keys(methods), fields={ms:'Total',p99_ms:'P99',worst_ms:'Worst'};
+ if(data.name==='reveal')fields.cut_ms='At cut';
+ const best=k=>keys.reduce((a,b)=>data[a][k]<=data[b][k]?a:b);
+ const slowest=k=>Math.max(...keys.map(m=>data[m][k]));
+ const head=document.createElement('tr');
+ for(const label of ['Method',...Object.values(fields)]){
+  const th=document.createElement('th');th.scope='col';th.textContent=label;head.append(th);
+ }
+ $('predictHead').replaceChildren(head);$('predictRows').replaceChildren();
+ for(const key of keys){
+  const row=document.createElement('tr'),name=document.createElement('th');
+  name.textContent=methods[key];name.scope='row';row.append(name);
+  for(const field of Object.keys(fields)){
+   const value=data[key][field],td=document.createElement('td');
+   td.textContent=fmt(value,value>=100?1:value<.1?3:2);
+   td.classList.toggle('fast',data[best(field)][field]===value);
+   const line=document.createElement('i');line.style.setProperty('--length',100*value/slowest(field)+'%');
+   td.append(line);row.append(td);
+  }
+  $('predictRows').append(row);
+ }
+ const quick=best('ms'),smooth=best('worst_ms');
+ const subject={full:'The full simulation',demand:'On-demand replay',forecast:'Prefetching',bounded:'Prefetching with background updates'};
+ put('outcome',subject[quick]+' had the lowest total time. '+(quick===smooth?'It also':subject[smooth])+' had the lowest peak frame time.');
+ put('predictMatch',data.equal?'All images matched the reference.':'Some images differed from the reference.');
+ $('predictMatch').className=data.equal?'teal':'gold';
+ trace=data.trace;$('latency').hidden=!trace;jumpPeak();
+}
+if(predictions.length){
+ predictions.forEach((item,i)=>{
+  const button=document.createElement('button');button.textContent=item.label;button.dataset.route=i;
+  button.onclick=()=>predict(i);$('predictRoutes').append(button);
+ });
+ predict(Math.max(0,predictions.findIndex(c=>c.name===options.get('live'))));
+}else{dropSection('prediction');$('predictionDownload').hidden=true}
+markCurrent();
+</script>
+</body>
+</html>

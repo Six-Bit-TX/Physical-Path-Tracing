@@ -1,0 +1,6 @@
+indexed candidate visits 19288831740
+sweep candidate visits 291328180
+coarse candidate visits 291328180
+coarse_indexed candidate visits 19288831740
+All four schedules agree on 5242880 ball samples, 18025124 release times including 8067263 intact sites.
+Both full schedules agree on 2048 final grain fingerprints.

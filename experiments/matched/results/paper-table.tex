@@ -1,0 +1,17 @@
+\begin{table}[t]
+\caption{Wall time per recording in milliseconds. Each method includes planning, reset, rendering and synchronous readback after shared scene preparation. Schedules use full simulation (F), fixed debris selection (R), last-use debris (L), fixed reachable drivers with last-use debris (H) or driver deadlines (P). Times are medians. Ratios are medians of ten paired ratios. The first two paths run for 1,024 and 4,096 ticks. Others run for 10,240.}
+\label{tab:matched}
+\centering\small\setlength{\tabcolsep}{2.4pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+View & F & R & L & H & P & F/P & H/P \\
+\midrule
+Shore 1k & 818 & 187 & 186 & 185 & 180 & 4.543 & 1.031 \\
+Shore 4k & 1001 & 317 & 318 & 309 & 308 & 3.288 & 1.012 \\
+Shore & 1190 & 541 & 539 & 515 & 502 & 2.375 & 1.026 \\
+Scan & 1194 & 606 & 601 & 593 & 570 & 2.102 & 1.045 \\
+Held out & 1179 & 642 & 628 & 629 & 609 & 1.950 & 1.034 \\
+Whole map & 4345 & 4348 & 4338 & 4332 & 4350 & 0.996 & 0.995 \\
+\bottomrule
+\end{tabular*}
+\end{table}

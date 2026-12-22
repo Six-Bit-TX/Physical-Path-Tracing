@@ -1,0 +1,79 @@
+{
+  "case": [
+    1024,
+    128,
+    5764
+  ],
+  "medians": {
+    "full_stream": {
+      "total_ms": 1824.8505399969872,
+      "turn_ms": 12.703214000794105,
+      "before_ms": 1810.6929219939047,
+      "setup_ms": 178.0384599987883
+    },
+    "full_defer": {
+      "total_ms": 460.61167099833256,
+      "turn_ms": 402.3907900045742,
+      "before_ms": 63.249409999116324,
+      "setup_ms": 193.16315099422354
+    },
+    "regional_stream": {
+      "total_ms": 1528.5716349972063,
+      "turn_ms": 6.748943997081369,
+      "before_ms": 1513.9202029968146,
+      "setup_ms": 21.832118000020273
+    },
+    "regional_defer": {
+      "total_ms": 202.3790300008841,
+      "turn_ms": 145.3263040020829,
+      "before_ms": 57.77413699979661,
+      "setup_ms": 12.093587996787392
+    },
+    "event_stream": {
+      "total_ms": 1375.5441910034278,
+      "turn_ms": 7.491133001167327,
+      "before_ms": 1366.2559849981335,
+      "setup_ms": 11.908611995750107
+    },
+    "event_defer": {
+      "total_ms": 110.11136400338728,
+      "turn_ms": 53.20084000413772,
+      "before_ms": 56.91052399924956,
+      "setup_ms": 11.699800998030696
+    }
+  },
+  "uncached_reference": {
+    "solver": "full",
+    "mode": "validate",
+    "repeat": -1,
+    "setup_ms": 176.069095999992,
+    "turn_ms": 18.12010099820327,
+    "total_ms": 8766.196163996938,
+    "before_ms": 8748.076062998734,
+    "timeline": "6776b8f27b84cb538afb0df417d06c734385414c7e9cbfba620068761b89c321",
+    "digest": "01f0c1fc4aa2a668",
+    "ground": "3e22435336c72598889a5b0c0f5c46bb771fafa0208a86fecea715bfebad84a5",
+    "street": "bfe7eb3b0404ce17185e1f6c08b5e00d0efab21b1e11480d3a283e1b37f4b2bd"
+  },
+  "gpu_before": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 580.178.04, 6744, 85",
+  "down": [
+    15.5,
+    10.0,
+    2.4,
+    15.5,
+    10.02,
+    0.61,
+    33.0
+  ],
+  "street": [
+    15.5,
+    10.0,
+    2.4,
+    26.6,
+    19.0,
+    3.5,
+    84.0
+  ],
+  "binary": "02f5e22ff7ccb4eb0761d49bd5f31f5600f609572b1405f06106a81b6258865c",
+  "ptx": "8150634ef946185d6d8b34c9d5121c2803e736c9364173212e645a7dc6ede947"
+}

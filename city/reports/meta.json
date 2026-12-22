@@ -1,0 +1,7 @@
+{
+  "xyzr_sha256": "6d2c5379f9030ed491379dbdcbe97d72dc852f91ff4b7f5ff0731ecf5ef3bc35",
+  "cells": 1440672488, "particles": 112428921, "max_particles_sites": 64,
+  "maxr": 0.02879999950528145, "unit_m": 12.5, "origin_m": [512,-205,4],
+  "bin_m": 1, "group": 256, "boxes": 5627627,
+  "local_sites": 13077129, "elapsed_s": 135.746109224
+}

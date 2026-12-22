@@ -1,0 +1,239 @@
+{
+  "physics_256": {
+    "ms": {
+      "indexed": 301.23814465,
+      "sweep": 278.49284885,
+      "coarse_indexed": 61.02767992,
+      "coarse": 31.354207754999997
+    },
+    "ratios": {
+      "indexed_over_sweep": {
+        "ratio_of_medians": 1.0816728181492765,
+        "paired_median": 1.1390326989462283,
+        "paired_range": [
+          1.045737694371838,
+          1.1633611980167748
+        ],
+        "wins": 6
+      },
+      "sweep_over_coarse": {
+        "ratio_of_medians": 8.88215231034148,
+        "paired_median": 8.502167000902634,
+        "paired_range": [
+          7.67377395394447,
+          10.9252655313155
+        ],
+        "wins": 6
+      },
+      "indexed_over_coarse": {
+        "ratio_of_medians": 9.607582720758176,
+        "paired_median": 9.769532000040737,
+        "paired_range": [
+          8.337288984575101,
+          12.450455748669158
+        ],
+        "wins": 6
+      },
+      "coarse_indexed_over_coarse": {
+        "ratio_of_medians": 1.9463952142202676,
+        "paired_median": 1.8460071097550763,
+        "paired_range": [
+          1.7764680424943244,
+          2.3442260324579256
+        ],
+        "wins": 6
+      }
+    },
+    "trials": 6,
+    "contacts": 396,
+    "broken": 1257975,
+    "direct": 1160523,
+    "grain": 13886946
+  },
+  "physics_1024": {
+    "ms": {
+      "indexed": 624.1266498499999,
+      "sweep": 513.186273,
+      "coarse_indexed": 109.838352,
+      "coarse": 36.430448174999995
+    },
+    "ratios": {
+      "indexed_over_sweep": {
+        "ratio_of_medians": 1.2161795486100226,
+        "paired_median": 1.1732694502326395,
+        "paired_range": [
+          1.1168164616517535,
+          1.3092958368272152
+        ],
+        "wins": 6
+      },
+      "sweep_over_coarse": {
+        "ratio_of_medians": 14.086740589487686,
+        "paired_median": 13.178584832044418,
+        "paired_range": [
+          11.209927034302941,
+          17.8552365984693
+        ],
+        "wins": 6
+      },
+      "indexed_over_coarse": {
+        "ratio_of_medians": 17.132005811509618,
+        "paired_median": 15.564759030752757,
+        "paired_range": [
+          14.570031704211425,
+          20.71698904142906
+        ],
+        "wins": 6
+      },
+      "coarse_indexed_over_coarse": {
+        "ratio_of_medians": 3.0150151179137947,
+        "paired_median": 3.065641825013457,
+        "paired_range": [
+          2.751377353820613,
+          3.29278305523851
+        ],
+        "wins": 6
+      }
+    },
+    "trials": 6,
+    "contacts": 1611,
+    "broken": 4912931,
+    "direct": 4506749,
+    "grain": 55487101
+  },
+  "physics_2048": {
+    "ms": {
+      "indexed": 1362.600594,
+      "sweep": 1305.9678835,
+      "coarse_indexed": 193.5710397,
+      "coarse": 45.464416
+    },
+    "ratios": {
+      "indexed_over_sweep": {
+        "ratio_of_medians": 1.0433645507025977,
+        "paired_median": 1.0312496965323659,
+        "paired_range": [
+          0.9266177831056537,
+          1.283166050330285
+        ],
+        "wins": 3
+      },
+      "sweep_over_coarse": {
+        "ratio_of_medians": 28.725055733697314,
+        "paired_median": 24.024513616494346,
+        "paired_range": [
+          18.93106657135601,
+          55.852334459189784
+        ],
+        "wins": 6
+      },
+      "indexed_over_coarse": {
+        "ratio_of_medians": 29.970704869496178,
+        "paired_median": 29.958152727414117,
+        "paired_range": [
+          17.541862938175452,
+          55.066605784135064
+        ],
+        "wins": 6
+      },
+      "coarse_indexed_over_coarse": {
+        "ratio_of_medians": 4.257638318723813,
+        "paired_median": 4.609909317139927,
+        "paired_range": [
+          3.65811128307476,
+          5.10008371103305
+        ],
+        "wins": 6
+      }
+    },
+    "trials": 6,
+    "contacts": 3257,
+    "broken": 9957861,
+    "direct": 9149037,
+    "grain": 111564723
+  },
+  "frames_2048": {
+    "ms": {
+      "indexed": 2089.7310435,
+      "sweep": 1960.493656,
+      "coarse_indexed": 836.6263065,
+      "coarse": 597.5303836
+    },
+    "ratios": {
+      "indexed_over_sweep": {
+        "ratio_of_medians": 1.065920839429638,
+        "paired_median": 1.0714257990034748,
+        "paired_range": [
+          0.990603884281621,
+          1.3239067253695262
+        ],
+        "wins": 5
+      },
+      "sweep_over_coarse": {
+        "ratio_of_medians": 3.280994088013435,
+        "paired_median": 3.3575536012900553,
+        "paired_range": [
+          2.72503223516856,
+          3.8704431036544777
+        ],
+        "wins": 6
+      },
+      "indexed_over_coarse": {
+        "ratio_of_medians": 3.49727997245896,
+        "paired_median": 3.617375405629706,
+        "paired_range": [
+          3.0626324672002694,
+          4.15182936135396
+        ],
+        "wins": 6
+      },
+      "coarse_indexed_over_coarse": {
+        "ratio_of_medians": 1.4001401928040802,
+        "paired_median": 1.3956014573979996,
+        "paired_range": [
+          1.3763838308593235,
+          1.409105936688949
+        ],
+        "wins": 6
+      }
+    },
+    "trials": 6,
+    "contacts": 3257,
+    "broken": 9957861,
+    "direct": 9149037,
+    "grain": 111564723
+  },
+  "sse_frame_psnr_db": {
+    "pooled": 35.03698333949547,
+    "worst": 34.80976838256379
+  },
+  "sse_foreground_psnr_db": {
+    "pooled": 17.340284056523497,
+    "worst": 17.0251216650671
+  },
+  "blank_sse_frame_psnr_db": {
+    "pooled": 29.97127000799474,
+    "worst": 29.845316213696215
+  },
+  "blank_sse_foreground_psnr_db": {
+    "pooled": 12.274570725022762,
+    "worst": 7.137426633501414
+  },
+  "means": {
+    "changed": 108583.64140625,
+    "foreground": 167805.271875,
+    "ball_px": 32729.937109375,
+    "moving_px": 1967.15390625,
+    "settled_px": 106748.235546875,
+    "damage_px": 37961.602734375,
+    "covered_ball_px": 128.344140625,
+    "visible_balls": 1958.891015625,
+    "ten_pixels": 1865.355859375
+  },
+  "visits": {
+    "indexed": 19288831740,
+    "sweep": 291328180,
+    "coarse": 291328180,
+    "coarse_indexed": 19288831740
+  }
+}

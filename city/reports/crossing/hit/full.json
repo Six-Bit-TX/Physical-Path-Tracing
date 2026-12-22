@@ -1,0 +1,28 @@
+{
+  "solver": "full",
+  "delay_s": 0.0,
+  "trace": [
+    {
+      "event": "BC",
+      "at": 10.0,
+      "resolved_at": 10.0,
+      "outgoing_vy": 3.0
+    },
+    {
+      "event": "AB",
+      "at": 20.6,
+      "resolved_at": 20.6,
+      "vx": -3.26183524634871e-13,
+      "vy": 2.999999999999891
+    }
+  ],
+  "b_ticks": 3600,
+  "c_ticks": 3000,
+  "b_render_samples": 900,
+  "backtraces": 0,
+  "contact_tests_sparse": 0,
+  "broken": 2572,
+  "pilot": false,
+  "seconds": 1.26844421900023,
+  "fps": 709.5306096387646
+}

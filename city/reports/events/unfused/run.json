@@ -1,0 +1,436 @@
+{
+  "cases": [
+    [
+      1,
+      128,
+      7200
+    ],
+    [
+      4,
+      128,
+      7200
+    ],
+    [
+      16,
+      128,
+      7200
+    ],
+    [
+      64,
+      128,
+      7200
+    ],
+    [
+      256,
+      128,
+      7200
+    ],
+    [
+      1024,
+      128,
+      7200
+    ],
+    [
+      1024,
+      128,
+      1200
+    ],
+    [
+      1024,
+      128,
+      2400
+    ],
+    [
+      1024,
+      128,
+      4800
+    ],
+    [
+      1024,
+      128,
+      10240
+    ],
+    [
+      1024,
+      16,
+      7200
+    ],
+    [
+      1024,
+      64,
+      7200
+    ],
+    [
+      1024,
+      256,
+      7200
+    ]
+  ],
+  "solvers": [
+    "full",
+    "regional",
+    "event",
+    "analytic",
+    "pruned",
+    "frozen"
+  ],
+  "repeats": 3,
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 580.178.04, 2293, 92",
+  "binary_sha256": "403d8275867de7dcc5385e335008032536e8e91d01f214d1f6b583cdf66cc0a2",
+  "ptx_sha256": "8150634ef946185d6d8b34c9d5121c2803e736c9364173212e645a7dc6ede947",
+  "hz": 120,
+  "visual_ticks": [],
+  "start_observations": [
+    [
+      0,
+      [
+        1024,
+        256,
+        7200
+      ],
+      "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 580.178.04, 3218, 72"
+    ],
+    [
+      0,
+      [
+        1024,
+        16,
+        7200
+      ],
+      "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 580.178.04, 11012, 97"
+    ],
+    [
+      0,
+      [
+        1024,
+        128,
+        4800
+      ],
+      "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 580.178.04, 3376, 94"
+    ],
+    [
+      0,
+      [
+        4,
+        128,
+        7200
+      ],
+      "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 580.178.04, 2912, 97"
+    ],
+    [
+      0,
+      [
+        1024,
+        128,
+        2400
+      ],
+      "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 580.178.04, 3190, 80"
+    ],
+    [
+      0,
+      [
+        1024,
+        128,
+        10240
+      ],
+      "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 580.178.04, 3296, 92"
+    ],
+    [
+      0,
+      [
+        16,
+        128,
+        7200
+      ],
+      "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 580.178.04, 3368, 78"
+    ],
+    [
+      0,
+      [
+        64,
+        128,
+        7200
+      ],
+      "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 580.178.04, 3320, 88"
+    ],
+    [
+      0,
+      [
+        1024,
+        128,
+        7200
+      ],
+      "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 580.178.04, 3320, 85"
+    ],
+    [
+      0,
+      [
+        256,
+        128,
+        7200
+      ],
+      "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 580.178.04, 11476, 96"
+    ],
+    [
+      0,
+      [
+        1,
+        128,
+        7200
+      ],
+      "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 580.178.04, 3386, 92"
+    ],
+    [
+      0,
+      [
+        1024,
+        64,
+        7200
+      ],
+      "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 580.178.04, 3264, 82"
+    ],
+    [
+      0,
+      [
+        1024,
+        128,
+        1200
+      ],
+      "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 580.178.04, 3368, 78"
+    ],
+    [
+      1,
+      [
+        1024,
+        256,
+        7200
+      ],
+      "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 580.178.04, 3266, 78"
+    ],
+    [
+      1,
+      [
+        1024,
+        64,
+        7200
+      ],
+      "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 580.178.04, 11460, 93"
+    ],
+    [
+      1,
+      [
+        1024,
+        16,
+        7200
+      ],
+      "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 580.178.04, 3372, 95"
+    ],
+    [
+      1,
+      [
+        1024,
+        128,
+        2400
+      ],
+      "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 580.178.04, 3462, 97"
+    ],
+    [
+      1,
+      [
+        1024,
+        128,
+        10240
+      ],
+      "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 580.178.04, 3248, 93"
+    ],
+    [
+      1,
+      [
+        256,
+        128,
+        7200
+      ],
+      "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 580.178.04, 3652, 89"
+    ],
+    [
+      1,
+      [
+        1024,
+        128,
+        4800
+      ],
+      "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 580.178.04, 3604, 87"
+    ],
+    [
+      1,
+      [
+        64,
+        128,
+        7200
+      ],
+      "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 580.178.04, 3658, 97"
+    ],
+    [
+      1,
+      [
+        1024,
+        128,
+        7200
+      ],
+      "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 580.178.04, 4084, 84"
+    ],
+    [
+      1,
+      [
+        1,
+        128,
+        7200
+      ],
+      "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 580.178.04, 3702, 95"
+    ],
+    [
+      1,
+      [
+        16,
+        128,
+        7200
+      ],
+      "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 580.178.04, 3580, 86"
+    ],
+    [
+      1,
+      [
+        1024,
+        128,
+        1200
+      ],
+      "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 580.178.04, 3702, 86"
+    ],
+    [
+      1,
+      [
+        4,
+        128,
+        7200
+      ],
+      "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 580.178.04, 3600, 94"
+    ],
+    [
+      2,
+      [
+        4,
+        128,
+        7200
+      ],
+      "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 580.178.04, 3600, 83"
+    ],
+    [
+      2,
+      [
+        64,
+        128,
+        7200
+      ],
+      "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 580.178.04, 3600, 83"
+    ],
+    [
+      2,
+      [
+        1024,
+        128,
+        7200
+      ],
+      "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 580.178.04, 3802, 86"
+    ],
+    [
+      2,
+      [
+        1024,
+        128,
+        2400
+      ],
+      "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 580.178.04, 3904, 94"
+    ],
+    [
+      2,
+      [
+        1024,
+        16,
+        7200
+      ],
+      "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 580.178.04, 12098, 83"
+    ],
+    [
+      2,
+      [
+        1024,
+        256,
+        7200
+      ],
+      "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 580.178.04, 4008, 81"
+    ],
+    [
+      2,
+      [
+        1024,
+        128,
+        10240
+      ],
+      "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 580.178.04, 12100, 97"
+    ],
+    [
+      2,
+      [
+        1024,
+        128,
+        1200
+      ],
+      "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 580.178.04, 4056, 86"
+    ],
+    [
+      2,
+      [
+        256,
+        128,
+        7200
+      ],
+      "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 580.178.04, 3906, 93"
+    ],
+    [
+      2,
+      [
+        1,
+        128,
+        7200
+      ],
+      "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 580.178.04, 4008, 92"
+    ],
+    [
+      2,
+      [
+        1024,
+        64,
+        7200
+      ],
+      "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 580.178.04, 3886, 86"
+    ],
+    [
+      2,
+      [
+        1024,
+        128,
+        4800
+      ],
+      "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 580.178.04, 12098, 97"
+    ],
+    [
+      2,
+      [
+        16,
+        128,
+        7200
+      ],
+      "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 580.178.04, 3964, 98"
+    ]
+  ]
+}

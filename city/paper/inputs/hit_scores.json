@@ -1,0 +1,68 @@
+{
+  "case": "hit",
+  "frames": 900,
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "rgb_threshold_db": 25.0,
+  "sha256": {
+    "ppt.rgb": "426e27aaccefabf172e1efce0e65b25babb6c7f9a1b567c5a86958c1462ecd1a",
+    "full.rgb": "426e27aaccefabf172e1efce0e65b25babb6c7f9a1b567c5a86958c1462ecd1a"
+  },
+  "shots": [
+    {
+      "shot": "chase_out",
+      "start_frame": 0,
+      "end_frame_exclusive": 360,
+      "frames": 360,
+      "pixels": 331776000,
+      "rgb_sse": 0,
+      "psnr_db": "inf",
+      "pass_rgb": true
+    },
+    {
+      "shot": "junction",
+      "start_frame": 360,
+      "end_frame_exclusive": 690,
+      "frames": 330,
+      "pixels": 304128000,
+      "rgb_sse": 0,
+      "psnr_db": "inf",
+      "pass_rgb": true
+    },
+    {
+      "shot": "chase_return",
+      "start_frame": 690,
+      "end_frame_exclusive": 900,
+      "frames": 210,
+      "pixels": 193536000,
+      "rgb_sse": 0,
+      "psnr_db": "inf",
+      "pass_rgb": true
+    }
+  ],
+  "contact_window": {
+    "shot": "contact_window",
+    "start_frame": 587,
+    "end_frame_exclusive": 648,
+    "frames": 61,
+    "pixels": 56217600,
+    "rgb_sse": 0,
+    "psnr_db": "inf",
+    "pass_rgb": true
+  },
+  "total": {
+    "shot": "all",
+    "start_frame": 0,
+    "end_frame_exclusive": 900,
+    "frames": 900,
+    "pixels": 829440000,
+    "rgb_sse": 0,
+    "psnr_db": "inf",
+    "pass_rgb": true
+  },
+  "exact_rgb": true,
+  "pass_rgb": true,
+  "passed": true,
+  "interpretation": "Zero-based frames. inf means exact RGB8 agreement. The contact window covers frames 587\u2013647 in both cases, including the delayed arrival control. It is excluded from the total as a separate shot."
+}

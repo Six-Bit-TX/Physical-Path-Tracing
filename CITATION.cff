@@ -1,0 +1,14 @@
+{
+  "cff-version": "1.2.0",
+  "type": "software",
+  "title": "Physical Path Tracing: Observation-Driven Simulation of Large-Scale Physical Worlds",
+  "message": "Please cite the accompanying Physical Path Tracing paper.",
+  "authors": [
+    {
+      "given-names": "Tianyu",
+      "family-names": "Xiong",
+      "affiliation": "School of Computer Science, Northwestern Polytechnical University, Xi’an, China. Also with Omchor"
+    }
+  ],
+  "repository-code": "https://github.com/Six-Bit-TX/Physical-Path-Tracing"
+}

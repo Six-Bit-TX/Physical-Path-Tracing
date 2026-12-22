@@ -1,0 +1,177 @@
+{
+  "seed": 20261219,
+  "repeats": 3,
+  "frames": 1800,
+  "ticks": 7200,
+  "render": false,
+  "lib_sha256": "b79c2fe41b6f85f174441b87fc1d71dbf821055d21d5a01d376bd535b964e2c0",
+  "csv_sha256": "fb7f315de3bfb324f5ae3d6e60d469e2b8850d930b5c568738a73042528e3380",
+  "exact_fields": [
+    "grain_pairs",
+    "obstacle_hits",
+    "transmitted_J",
+    "ball_y",
+    "speed",
+    "broken",
+    "direct",
+    "secondary",
+    "moving",
+    "contacts",
+    "spin_rad",
+    "strain_J",
+    "ball_work_J",
+    "fragment_sites"
+  ],
+  "measurement": {
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "peak_vram_bytes": 9688842240,
+    "peak_rss_bytes": 165351424,
+    "samples": 6668
+  },
+  "times": [
+    {
+      "diameter": 16,
+      "speed_mps": 14,
+      "solver": "eager",
+      "median_s": 0.28878060200077016,
+      "min_s": 0.28711476500029676,
+      "max_s": 0.29046628899959615
+    },
+    {
+      "diameter": 16,
+      "speed_mps": 14,
+      "solver": "full",
+      "median_s": 6.157330460000594,
+      "min_s": 6.151999596000678,
+      "max_s": 6.161622341000111
+    },
+    {
+      "diameter": 16,
+      "speed_mps": 14,
+      "solver": "ppt",
+      "median_s": 0.2922931260000041,
+      "min_s": 0.28674835299898405,
+      "max_s": 0.29353206800078624
+    },
+    {
+      "diameter": 16,
+      "speed_mps": 40,
+      "solver": "eager",
+      "median_s": 0.3327234420012246,
+      "min_s": 0.32609750899973733,
+      "max_s": 0.34031378400140966
+    },
+    {
+      "diameter": 16,
+      "speed_mps": 40,
+      "solver": "full",
+      "median_s": 6.196192049999809,
+      "min_s": 6.18839287999981,
+      "max_s": 6.196444118999352
+    },
+    {
+      "diameter": 16,
+      "speed_mps": 40,
+      "solver": "ppt",
+      "median_s": 0.327631823000047,
+      "min_s": 0.3231826210012514,
+      "max_s": 0.32847968399983074
+    },
+    {
+      "diameter": 128,
+      "speed_mps": 14,
+      "solver": "eager",
+      "median_s": 0.380288678999932,
+      "min_s": 0.37779917400075647,
+      "max_s": 0.38154794899855915
+    },
+    {
+      "diameter": 128,
+      "speed_mps": 14,
+      "solver": "full",
+      "median_s": 6.281271317000574,
+      "min_s": 6.281156290999206,
+      "max_s": 6.281684518000475
+    },
+    {
+      "diameter": 128,
+      "speed_mps": 14,
+      "solver": "ppt",
+      "median_s": 0.37870050799938326,
+      "min_s": 0.3717221709994192,
+      "max_s": 0.3867077569993853
+    },
+    {
+      "diameter": 128,
+      "speed_mps": 40,
+      "solver": "eager",
+      "median_s": 1.1215855090013065,
+      "min_s": 1.1202145290008048,
+      "max_s": 1.1236282230001962
+    },
+    {
+      "diameter": 128,
+      "speed_mps": 40,
+      "solver": "full",
+      "median_s": 6.90680425300161,
+      "min_s": 6.904473975000656,
+      "max_s": 6.907463861998622
+    },
+    {
+      "diameter": 128,
+      "speed_mps": 40,
+      "solver": "ppt",
+      "median_s": 0.8458074390000547,
+      "min_s": 0.8453930510004284,
+      "max_s": 0.8529962290012918
+    },
+    {
+      "diameter": 1024,
+      "speed_mps": 14,
+      "solver": "eager",
+      "median_s": 0.9219717259984463,
+      "min_s": 0.9196866260008392,
+      "max_s": 0.9248266390004574
+    },
+    {
+      "diameter": 1024,
+      "speed_mps": 14,
+      "solver": "full",
+      "median_s": 6.690118717999212,
+      "min_s": 6.689537731999735,
+      "max_s": 6.694205062000037
+    },
+    {
+      "diameter": 1024,
+      "speed_mps": 14,
+      "solver": "ppt",
+      "median_s": 0.8057993019992864,
+      "min_s": 0.8044990489997872,
+      "max_s": 0.8077676499997324
+    },
+    {
+      "diameter": 1024,
+      "speed_mps": 40,
+      "solver": "eager",
+      "median_s": 4.655723525000212,
+      "min_s": 4.653488354999354,
+      "max_s": 4.667178468998827
+    },
+    {
+      "diameter": 1024,
+      "speed_mps": 40,
+      "solver": "full",
+      "median_s": 9.672555958000885,
+      "min_s": 9.665576131001217,
+      "max_s": 9.675070100000084
+    },
+    {
+      "diameter": 1024,
+      "speed_mps": 40,
+      "solver": "ppt",
+      "median_s": 4.050088829000742,
+      "min_s": 4.047047570998984,
+      "max_s": 4.057148394000251
+    }
+  ]
+}
