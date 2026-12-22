@@ -1,0 +1,52 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+[Silent] The camera follows orange A.
+Its view appears on the right.
+
+00:00:04.000 --> 00:00:08.000
+Teal rays connect the observer to the city.
+The outside view shows the sampling geometry.
+
+00:00:08.000 --> 00:00:12.000
+The dotted line marks how far B could travel
+at the speed limit.
+
+00:00:12.000 --> 00:00:14.000
+B's bound falls 4.3 cm short.
+
+00:00:14.000 --> 00:00:17.000
+At 12.033 s the bound clears the limit.
+The camera still sees only A.
+
+00:00:17.000 --> 00:00:21.000
+The solver recovers the impact at 10 s.
+Green C tripled blue B's speed.
+
+00:00:21.000 --> 00:00:26.000
+The blue and green paths reconstruct
+the motion before that impact.
+
+00:00:26.000 --> 00:00:30.300
+A approaches the crossing.
+B has yet to enter the picture.
+
+00:00:30.300 --> 00:00:34.100
+B first appears at 18.700 s
+in the simulated world.
+
+00:00:34.100 --> 00:00:37.100
+B reaches A at 20.600 s.
+The observer holds the collision.
+
+00:00:37.100 --> 00:00:42.300
+A turns north. The outside view shows
+the sites that contribute to the image.
+
+00:00:42.300 --> 00:00:49.000
+A hits the building.
+Loose fragments move into the street.
+
+00:00:49.000 --> 00:00:56.000
+The camera follows A through the damage.
+The two incoming balls needed no integration steps.

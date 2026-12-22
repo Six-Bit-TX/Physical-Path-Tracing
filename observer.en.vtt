@@ -1,0 +1,69 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.000
+[Synthesized music] The outside camera shows
+the observer whose image appears on the right.
+
+00:00:06.000 --> 00:00:12.000
+Teal lines outline the camera's footprint.
+The observer follows orange A.
+
+00:00:12.000 --> 00:00:18.000
+The camera turns toward the junction.
+Blue B reaches A.
+
+00:00:18.000 --> 00:00:24.000
+Hold the image at tick 96.
+Trace the contact from A back to B.
+
+00:00:24.000 --> 00:00:28.000
+Fragment F knocked B off course
+at tick 56.
+
+00:00:28.000 --> 00:00:32.000
+C broke the tether holding F
+at tick 24.
+
+00:00:32.000 --> 00:00:39.000
+The three contacts play forward.
+Two occur outside the camera's view.
+
+00:00:39.000 --> 00:00:46.000
+The loose fragment redirects B.
+B strikes A in the junction.
+
+00:00:46.000 --> 00:00:54.000
+Delay C's launch by 24 ticks and B misses A.
+The outline shows the original outcome.
+
+00:00:54.000 --> 00:01:00.000
+A separate city experiment follows 2,048 balls
+on 1,024 streets.
+
+00:01:00.000 --> 00:01:05.000
+The observer sees the waterfront.
+Pressure can enter from other streets.
+
+00:01:05.000 --> 00:01:13.000
+The highlighted route follows possible
+pressure signals backward through time.
+
+00:01:13.000 --> 00:01:20.000
+Each of ten links introduces a delay
+of 960 ticks.
+
+00:01:20.000 --> 00:01:28.000
+The simulation advances. Each street stops
+when it can no longer affect the view.
+
+00:01:28.000 --> 00:01:36.000
+The camera sees 49 streets.
+Another 518 can influence them.
+
+00:01:36.000 --> 00:01:42.000
+The remaining 457 streets need
+no dynamic updates.
+
+00:01:42.000 --> 00:01:50.000
+Remove offscreen pressure and the same ball
+ends up 60.12 metres away at tick 10,024.
