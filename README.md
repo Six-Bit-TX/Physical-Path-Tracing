@@ -5,7 +5,9 @@
 **Tianyu Xiong**  
 School of Computer Science, Northwestern Polytechnical University, Xi’an, China. Also with Omchor
 
-[![2,048 Giants. An orange sphere towers over the waterfront. Blue spheres recede into the haze.](assets/giants.jpg)](city/cinema/README.md)
+[Project website](https://six-bit-tx.github.io/Physical-Path-Tracing/) · [Paper](https://six-bit-tx.github.io/Physical-Path-Tracing/paper.pdf) · [Demos](https://six-bit-tx.github.io/Physical-Path-Tracing/#demos) · [Acknowledgements](#acknowledgements)
+
+[![2,048 Giants. An orange sphere towers over the waterfront. Blue spheres recede into the haze.](assets/giants.jpg)](https://six-bit-tx.github.io/Physical-Path-Tracing/#film)
 
 *2,048 Giants.* The opening shot spans 64 × 32 rotated waterfront districts. Each reuses one GPU trajectory and the same fracture history. The spheres measure 1,024 m in diameter and do not interact across districts. Three minutes of footage show 60 seconds of dynamics at one-third speed. [Shot breakdown](city/cinema/README.md) · [Film credits](assets/CREDITS.md) · [Camera and physics records](city/reports/cinema)
 
@@ -105,9 +107,17 @@ The [moving camera test](experiments/itinerary/) revisits districts in the disk 
 
 See [reproduction steps](REPRODUCE.md) for the offline audit, CUDA workflows, model access, storage needs and expected checks. The 1.44 billion sites in the MatrixCity export describe appearance. They do not represent 1.44 billion independently moving rigid bodies.
 
-## What we built on
+## Acknowledgements
 
-Yixuan Li and collaborators provided [MatrixCity](https://city-super.github.io/matrixcity/). Power Foam and FlashVoro motivated the optical representation. VastVoro supplied the fitted city and informed paging. Work on dynamics culling, discrete-event proxies and backward demand identifies when hidden work can be deferred. Distance transforms explain why two linear sweeps suffice on a chain.
+We thank the researchers and developers whose work made the city experiments possible.
+
+- **[VastVoro](THIRD_PARTY.md#city-rendering-and-film)** supplied the Big City reconstruction used in *2,048 Giants*. Its approach to paging inspired how we bring parts of the city into GPU memory.
+- **[FlashVoro](https://six-bit-tx.github.io/FlashVoro/)** by Tianyu Xiong, Rui Li and Jiaqi Yang provided the OptiX rendering backend for the [early street experiment](city/README.md).
+- **[Radiant Foam](https://radfoam.github.io/)** by Shrisudhan Govindarajan, Daniel Rebain, Kwang Moo Yi and Andrea Tagliasacchi showed how to trace rays through neighboring Voronoi cells.
+- **[Power Foam](https://powerfoam.github.io/)** by Shrisudhan Govindarajan, Daniel Rebain, Dor Verbin, Kwang Moo Yi, Anish Prabhu and Andrea Tagliasacchi introduced the bounded, textured cells behind FlashVoro. The [upstream notice](licenses/FlashVoro-NOTICE.txt) records the code lineage.
+- **[MatrixCity](https://city-super.github.io/matrixcity/)** by Yixuan Li and colleagues provided the aerial and street views used to reconstruct Big City.
+
+The simulation also draws on Chenney and colleagues’ work on view-dependent dynamics and offscreen proxies, and on Smith, Mercer and Brock’s demand-driven simulator BACKSIM. The two passes that propagate street deadlines use Felzenszwalb and Huttenlocher’s one-dimensional distance transform. See the [scientific precedents](THIRD_PARTY.md#scientific-precedents) for the papers and their roles in the experiments.
 
 [Prior work and component credits](THIRD_PARTY.md) · [Use and redistribution](RIGHTS.md) · [Citation record](CITATION.cff)
 
